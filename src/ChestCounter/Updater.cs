@@ -138,7 +138,7 @@ public static class Updater
             }
             foreach (var asset in root.GetProperty("assets").EnumerateArray())
             {
-                if (!string.Equals(asset.GetProperty("name").GetString(), "ChestCounter.exe", StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(asset.GetProperty("name").GetString(), AppInfo.ExeName, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
@@ -167,7 +167,7 @@ public static class Updater
         var exe = AppInfo.ExePath;
         if (exe == null)
         {
-            return L.T("mise à jour possible seulement depuis ChestCounter.exe", "update only possible from ChestCounter.exe", "actualización posible solo desde ChestCounter.exe");
+            return L.T("mise à jour possible seulement depuis l'exécutable publié", "update only possible from the published executable", "actualización posible solo desde el ejecutable publicado");
         }
         var download = exe + ".download";
         var old = exe + ".old";
@@ -231,7 +231,8 @@ public static class Updater
         {
             return;
         }
-        foreach (var f in Directory.EnumerateFiles(dir, "ChestCounter.exe.*"))
+        foreach (var name in new[] { AppInfo.ExeName, AppInfo.LegacyExeName })
+        foreach (var f in Directory.EnumerateFiles(dir, name + ".*"))
         {
             if (f.EndsWith(".old", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".download", StringComparison.OrdinalIgnoreCase))
             {

@@ -1,40 +1,27 @@
-# Fortnite Chest Counter — Edición Onichan 🌸
+# OpenChestForToken — Edición Onichan 🌸 v1.7.0
 
-[⬇ Descargar `ChestCounter.exe`](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) · Windows 10/11 · un solo archivo · sin instalación
+[⬇ Descargar `OpenChestForToken By denisaurio.exe`](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) · Windows 10/11 · un solo archivo · sin instalación
 
-Esta es una edición personalizada construida sobre la versión **v1.5.1** de [LED-N/Fortnite-ChestCounter](https://github.com/LED-N/Fortnite-ChestCounter) (licencia MIT, conservada en [`LICENSE`](LICENSE)).
+Edición personalizada construida sobre la **v1.5.1** de [LED-N/Fortnite-ChestCounter](https://github.com/LED-N/Fortnite-ChestCounter) (MIT, conservado en [`LICENSE`](LICENSE)). Guía completa en [español](README.es.md), [inglés](README.md) y [francés](README.fr.md).
 
-## Qué añade esta edición
+## Qué hay de nuevo (y es muy kawaii)
 
-- **Seis compañeras anime** con imagen y voz distinta: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya. Las voces se generan con el TTS de Windows (`pitch`, `rate` y `volume` propios); no se incluyen grabaciones de las personajes originales.
-- **Interfaz kawaii/onichan**: paleta rosa, tarjetas redondeadas, destellos, corazones y avatares animados. El logo de la app es `Apertura del cofre dorado anime.png`.
-- **Mapa esquemático editable**: zonas, cofres y bóvedas ajustables,selector de espíritu y ruta sugerida. No es una copia del mapa oficial.
-- **Estimador rápido**: 350 partidas, squad de 4, 20 cofres/minuto y 8 minutos por partida (todo editable). El resultado se puede sumar al contador con la entrada manual.
-- **Recompensas**: checklist «tengo / quiero» para organizar la colección.
-- **Tutorial animado** con diapositivas, sin vídeo MP4.
-- **Overlay** transparente con tema, retrato y pulso al abrir cofres; compatible con OBS.
-- **Arranque seguro**: el auto-arranque con Fortnite permanece desactivado hasta que lo confirmes explícitamente.
-- **Updater desactivado**: el `.exe` personalizado nunca es reemplazado por una versión automática.
+- 🗺️ **Mapa real** de Fortnite Battle Royale con chinchetas de POI de **Fortnite.GG**: arrástralas, renómbralas, añade o borra las que quieras y guárdalas en tu perfil. El asistente de caída y la ruta siguen ahí.
+- 💗 **Seis compañeras**: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya. Arte cuadrado recortado, voz propia (tono, velocidad y volumen) y reacciones al abrir cofres. Cada una trae un **clip MP3 de fish.audio** dentro del ejecutable (clones de muestras sintéticas y voces públicas de la biblioteca); sin conexión se usa la voz de Windows. La del Inicio ya no tiene fondo cuadrado de color.
+- 🎁 **Recompensas** con imágenes locales por título/ID: semanas 1-4 y marcadores de la semana 5. Marca *tengo* / *quiero*.
+- 🎬 **Tutorial** paso a paso: siguiente, anterior, puntitos, reproducción sola, pausa, parar y estado de completado. Sin vídeo MP4.
+- 🧮 **Calcular** arreglado: números enteros (400, no 400.00) para el cálculo aproximado.
+- 👯 **Cofres reales por jugador**: el total del escuadrón viene de tus repeticiones (aviso: solo se ve lo que está a ~150 m de ti).
+- 📄 **Informe** con estilo kawaii, igual que el resto de la interfaz, y overlay con tema para OBS.
+- 🧹 **Ayuda → Desinstalar**: borra el exe y tú eliges conservar datos o borrarlo todo. Nada se abre «por sorpresa»: el arranque con Fortnite pide confirmación, y el actualizador sigue desactivado.
 
-Las imágenes son las que aportó el autor del fork. Antes de redistribuirlas públicamente, asegúrate de tener derecho a usarlas; el código y las frases son originales o derivados del proyecto MIT citado arriba.
+## Uso rápido
 
-## Uso
+1. Descarga `OpenChestForToken By denisaurio.exe`.
+2. Activa las repeticiones: *Ajustes → Juego → Repeticiones → Grabar repeticiones*.
+3. Ejecuta el `.exe` (Windows puede pedir *Más información → Ejecutar de todos modos*).
+4. Juega, mira el Inicio, pasea por las ocho pestañas y deja que tu compañera cuente contigo. ✨
 
-1. Descarga `ChestCounter.exe` desde la [última release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest).
-2. Activa los replays en Fortnite: *Ajustes → Juego → Replays → Grabar replays: Activado*.
-3. Ejecuta el `.exe`. Windows puede mostrar *«Windows protegió tu PC»* por no estar firmado: *Más información → Ejecutar de todos modos*.
-4. En la pestaña **Compañeras** elige tema, animación y voz. En **Mapa**, **Recompensas** y **Tutorial** están las novedades.
+## Compilar y créditos
 
-## Compilar
-
-```powershell
-dotnet publish src\ChestCounter\ChestCounter.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
-```
-
-Las imágenes están incrustadas en el ejecutable y se sirven desde el servidor local (`/asset/...`), así que no hay archivos extra junto al `.exe`.
-
-## Créditos
-
-- Código base: LED-N, [Fortnite ChestCounter](https://github.com/LED-N/Fortnite-ChestCounter), MIT.
-- Logo e ilustraciones: aportadas por el autor de este fork.
-- Los nombres y personajes anime pertenecen a sus respectivos titulares; esta edición es un proyecto personal y no está afiliada a ellos.
+Con el SDK de .NET 10, doble clic en `build.bat`: sale un único `OpenChestForToken By denisaurio.exe` en `dist\`, con todas las imágenes dentro. Código base: LED-N (MIT). Ilustraciones: autor de este fork. Voces integradas: clips generados con fish.audio (muestras sintéticas y voces públicas), con respaldo de síntesis de voz de Windows. Personajes y nombres pertenecen a sus titulares; este proyecto es personal y no está afiliado a Epic Games ni a ellos.

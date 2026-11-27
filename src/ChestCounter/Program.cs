@@ -64,7 +64,7 @@ for (var i = 0; i < args.Length; i++)
             var langIndex = Array.IndexOf(args, "--lang");
             L.Set(langIndex >= 0 && langIndex + 1 < args.Length ? L.Normalize(args[langIndex + 1]) ?? L.SystemDefault : L.SystemDefault);
             Console.WriteLine(L.T("""
-                Compteur de coffres Fortnite
+                __APPNAME__
 
                 Options :
                   --lang <fr|en|es>   langue de l'outil (français, anglais ou espagnol)
@@ -74,7 +74,7 @@ for (var i = 0; i < args.Length; i++)
                   --reset-config      repose les questions de configuration
                   --overlay-preview <fichier.png>   enregistre des aperçus de l'overlay puis quitte
                 """, """
-                Fortnite Chest Counter
+                __APPNAME__
 
                 Options:
                   --lang <fr|en|es>   language of the tool (French, English or Spanish)
@@ -84,7 +84,7 @@ for (var i = 0; i < args.Length; i++)
                   --reset-config      ask the setup questions again
                   --overlay-preview <file.png>   save previews of the overlay, then quit
                 """, """
-                Contador de cofres de Fortnite
+                __APPNAME__
 
                 Opciones:
                   --lang <fr|en|es>   idioma de la herramienta (francés, inglés o español)
@@ -93,7 +93,7 @@ for (var i = 0; i < args.Length; i++)
                   --once              analiza las repeticiones terminadas y sale
                   --reset-config      vuelve a hacer las preguntas de configuración
                   --overlay-preview <archivo.png>   guarda vistas previas del overlay y sale
-                """));
+                """).Replace("__APPNAME__", AppInfo.AppName));
             return 0;
     }
 }
@@ -120,12 +120,12 @@ if (previewPath == null && !AcquireInstance(instance, afterUpdate ? TimeSpan.Fro
     }
     // An older version is open (it cannot be brought to the front): say where it is.
     L.Set(store.LoadConfig()?.Language ?? L.SystemDefault);
-    var alreadyOpen = L.T("Le compteur de coffres est déjà ouvert : regarde dans la barre des tâches.",
-        "The chest counter is already open: look in the taskbar.",
-        "El contador de cofres ya está abierto: búscalo en la barra de tareas.");
+    var alreadyOpen = L.T("La aplicación ya está abierta: búscala en la barra de tareas.",
+        "The app is already open: look in the taskbar.",
+        "La aplicación ya está abierta: búscala en la barra de tareas.");
     if (gui && OperatingSystem.IsWindows())
     {
-        System.Windows.Forms.MessageBox.Show(alreadyOpen, "Chest Counter", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        System.Windows.Forms.MessageBox.Show(alreadyOpen, AppInfo.AppName, System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
     }
     else
     {
@@ -154,6 +154,17 @@ config.ApplyTimeSettings();
 
 // Custom edition defaults. Nothing is launched automatically until the player confirms it explicitly.
 config.WaifuStyle = WaifuThemes.Get(config.WaifuStyle).Id;
+// v1.7: real map pins and real per-player squad totals. Migrate profiles saved by the schematic-map edition.
+if (config.EditionVersion < 7)
+{
+    if (config.MapPois.Count == 0 || config.MapPois.All(p => new[] { "Muelle", "Mercado", "Colinas", "Torre", "Bosque", "Fábrica", "Cueva", "Pueblo" }.Contains(p.Name)))
+    {
+        config.MapPois = DropPlanner.Defaults();
+    }
+    config.ShowSquadTotal = true;
+    config.ShowSquadInReport = true;
+    config.EditionVersion = 7;
+}
 if (config.MapPois.Count == 0)
 {
     config.MapPois = DropPlanner.Defaults();
@@ -162,7 +173,7 @@ if (!config.AutoLaunchConfirmed)
 {
     config.StartWithFortnite = false;
 }
-var appName = L.T("Compteur de coffres Fortnite", "Fortnite Chest Counter", "Contador de cofres de Fortnite");
+var appName = AppInfo.AppName;
 
 if (demosArg != null) config.DemosFolder = demosArg;
 var defaultDemos = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FortniteGame", "Saved", "Demos");
@@ -630,9 +641,9 @@ void ToggleStartWithFortnite()
         return;
     }
     Console.ForegroundColor = ConsoleColor.Red;
-    Console.WriteLine(L.T("Ouvrir avec Fortnite : impossible ici, lance le compteur depuis ChestCounter.exe.",
-        "Open with Fortnite: not possible here, run the counter from ChestCounter.exe.",
-        "Abrir con Fortnite: no es posible aquí, abre el contador desde ChestCounter.exe."));
+    Console.WriteLine(L.T("Abrir con Fortnite: no es posible aquí, abre la aplicación desde " + AppInfo.ExeName + ".",
+        "Open with Fortnite: not possible here, run the app from " + AppInfo.ExeName + ".",
+        "Abrir con Fortnite: no es posible aquí, abre la aplicación desde " + AppInfo.ExeName + "."));
     Console.ResetColor();
 }
 
@@ -664,7 +675,7 @@ string? UninstallNow(bool deleteData)
 {
     if (!OperatingSystem.IsWindows() || AppInfo.ExePath is not { } exe)
     {
-        return "ChestCounter.exe";
+        return AppInfo.ExeName;
     }
     // Nothing may start again: no entry at Windows logon, no standby (it would keep the exe in use).
     FortniteWatch.Apply(false, dataDir);
@@ -686,17 +697,20 @@ string? UninstallNow(bool deleteData)
         ")",
         ":done",
         $"del /f /q \"{exe}.old\" >nul 2>&1",
+        // Remove the old executable too, if the player still has it from v1.6.
+        $"del /f /q \"{Path.Combine(Path.GetDirectoryName(exe) ?? "", AppInfo.LegacyExeName)}\" >nul 2>&1",
     };
     if (deleteData)
     {
         lines.Add($"rmdir /s /q \"{Path.GetFullPath(store.Folder)}\" >nul 2>&1");
-        // Native libraries unpacked by the single-file exe.
+        // Native libraries unpacked by the single-file exe (new name and old name).
+        lines.Add($"rmdir /s /q \"%TEMP%\\.net\\{AppInfo.AppName}\" >nul 2>&1");
         lines.Add("rmdir /s /q \"%TEMP%\\.net\\ChestCounter\" >nul 2>&1");
     }
     lines.Add("(goto) 2>nul & del \"%~f0\"");
     try
     {
-        var script = Path.Combine(Path.GetTempPath(), $"ChestCounter-uninstall-{Environment.ProcessId}.cmd");
+        var script = Path.Combine(Path.GetTempPath(), $"OpenChestForToken-uninstall-{Environment.ProcessId}.cmd");
         File.WriteAllText(script, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
         Process.Start(new ProcessStartInfo("cmd.exe", $"/c \"{script}\"") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() })?.Dispose();
     }
@@ -952,8 +966,22 @@ object BuildGuiState()
         }).ToList(),
         session = L.N(session.Sum(m => m.ChestsOpened)),
         sessionMatches = L.N(session.Count),
+        // Raw numbers for the "Calcular" button of the edit box: the preview is computed in the page, so it answers
+        // immediately even while the counter is busy analyzing replays.
+        estimateBase = new { counted = matches.Count, average = matches.Count > 0 ? (double)view.CountedChests / matches.Count : 0, min = ChestEstimate.MinCountedMatches },
         last = last == null ? null : new { chests = L.N(last.ChestsOpened), when = L.DateTimeShort(L.Shown(last.MatchStartUtc ?? last.AnalyzedAtUtc)), mode = Pretty.Playlist(last.Playlist) },
-        squad = config.ShowSquadTotal && view.TeamChests > 0 ? new { total = L.N(view.SquadChests), team = L.N(view.TeamChests) } : null,
+        squad = config.ShowSquadTotal && view.TeamChests > 0 ? new
+        {
+            total = L.N(view.SquadChests),
+            team = L.N(view.TeamChests),
+            // Real chests counted for each teammate in the replays, not a multiplication by the squad size.
+            players = matches.SelectMany(m => m.TeamChests)
+                .Where(p => !p.IsBot && !string.IsNullOrWhiteSpace(p.Name))
+                .GroupBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(g => new { Name = g.Key, Chests = g.Sum(p => p.Chests + p.Destroyed) })
+                .OrderByDescending(g => g.Chests)
+                .Select(g => new { name = g.Name, chests = L.N(g.Chests) }).ToList(),
+        } : null,
         treasures = L.N(matches.Sum(m => m.TreasureFinds.Count)),
         matches = L.N(matches.Count),
         average = matches.Count > 0 ? ((double)view.CountedChests / matches.Count).ToString("F1", L.Culture) : "0",
@@ -984,18 +1012,22 @@ object BuildGuiState()
         rewards = TreasureCatalog.Weeks.SelectMany(w => w.Prizes.Select(p => new
             {
                 p.Id, p.Name, p.Kind, Week = w.Number,
-                Obtained = data.ObtainedIds.Contains(p.Id),
+                Image = "reward/" + p.Id + ".png",
+                Obtained = view.ObtainedIds.Contains(p.Id),
                 Wanted = config.WantedRewards.Contains(p.Id),
             }))
             .Prepend(new
             {
                 TreasureCatalog.PirateShopAccess.Id, TreasureCatalog.PirateShopAccess.Name, TreasureCatalog.PirateShopAccess.Kind,
                 Week = 0,
-                Obtained = data.ObtainedIds.Contains(TreasureCatalog.PirateShopAccess.Id),
+                Image = "reward/" + TreasureCatalog.PirateShopAccess.Id + ".png",
+                Obtained = view.ObtainedIds.Contains(TreasureCatalog.PirateShopAccess.Id),
                 Wanted = config.WantedRewards.Contains(TreasureCatalog.PirateShopAccess.Id),
             }).ToList(),
         map = new
         {
+            image = "fortnite-map.png",
+            pin = "map-pin-cutout.png",
             pois = config.MapPois.Select(p => new { p.Name, p.X, p.Y, p.Chests, p.Vaults, p.Risk }).ToList(),
             mood = config.DropMood,
             moods = DropPlanner.MoodIds.Select(id => new[] { id, DropPlanner.MoodName(id) }).ToList(),
@@ -1120,7 +1152,7 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             {
                 config.Language = code;
                 L.Set(code);
-                appName = L.T("Compteur de coffres Fortnite", "Fortnite Chest Counter", "Contador de cofres de Fortnite");
+                appName = AppInfo.AppName;
             }
             break;
         case "profile": if (Profiles.List(data).Any(p => p.Key == Str())) config.Profile = Str(); break;
@@ -1255,9 +1287,14 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
                 foreach (var el in value.EnumerateArray())
                 {
                     if (el.ValueKind != System.Text.Json.JsonValueKind.Object) continue;
-                    string Text(string key) => el.TryGetProperty(key, out var x) && x.ValueKind == System.Text.Json.JsonValueKind.String ? x.GetString() ?? "" : "";
-                    int Num(string key) => el.TryGetProperty(key, out var x) && x.TryGetInt32(out var i) ? i : 0;
-                    double Pos(string key) => el.TryGetProperty(key, out var x) && x.TryGetDouble(out var d) ? d : 0;
+                    // The page sends lower-case fields; /api/state exposes the C# names (Name, X, Y...). Accept both,
+                    // so a saved map pasted from the report or another tool is not silently discarded.
+                    System.Text.Json.JsonElement Prop(string key) =>
+                        el.TryGetProperty(key, out var x) ? x
+                        : el.TryGetProperty(char.ToUpperInvariant(key[0]) + key.Substring(1), out x) ? x : default;
+                    string Text(string key) { var x = Prop(key); return x.ValueKind == System.Text.Json.JsonValueKind.String ? x.GetString() ?? "" : ""; }
+                    int Num(string key) { var x = Prop(key); return x.ValueKind == System.Text.Json.JsonValueKind.Number && x.TryGetInt32(out var i) ? i : 0; }
+                    double Pos(string key) { var x = Prop(key); return x.ValueKind == System.Text.Json.JsonValueKind.Number && x.TryGetDouble(out var d) ? d : 0; }
                     if (Text("name").Length == 0) continue;
                     list.Add(new MapPoi
                     {

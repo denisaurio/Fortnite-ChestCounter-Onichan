@@ -19,8 +19,9 @@ public static class GuiPage
         ["byHand"] = L.T("dont {0} ajoutés à la main", "{0} of them added by hand", "de ellos, {0} añadidos a mano"),
         ["session"] = L.T("Session", "Session", "Sesión"),
         ["last"] = L.T("Dernière partie", "Last match", "Última partida"),
-        ["squad"] = L.T("Total d'équipe", "Squad total", "Total del equipo"),
-        ["squadSub"] = L.T("toi + {0} par tes coéquipiers", "you + {0} by your teammates", "tú + {0} de tus compañeros"),
+        ["squad"] = L.T("Cofres reales por jugador", "Real chests per player", "Cofres reales por jugador"),
+        ["squadSub"] = L.T("tú + {0} de tus compañeros (reales)", "you + {0} from your teammates (real)", "tú + {0} de tus compañeros (reales)"),
+        ["squadPlayers"] = L.T("Compañeros: {0}", "Teammates: {0}", "Compañeros: {0}"),
         ["inaccurate"] = L.T("imprécis", "inaccurate", "impreciso"),
         ["inaccurateWhy"] = L.T("Compté dans TES replays : un coffre ouvert par un coéquipier à plus de 150 m de toi n'y est pas, et rien n'est enregistré après ton départ de la partie. Le vrai total de l'équipe est plus haut.",
             "Counted in YOUR replays: a chest a teammate opens more than 150 m away from you is not in them, and nothing is recorded once you leave the match. The real squad total is higher.",
@@ -96,6 +97,9 @@ public static class GuiPage
         ["upPrompt"] = L.T("Proposées", "Offered", "Propuestas"),
         ["upAuto"] = L.T("Installées automatiquement", "Installed automatically", "Instaladas automáticamente"),
         ["upOff"] = L.T("Désactivées", "Off", "Desactivadas"),
+        ["upDisabled"] = L.T("Actualizaciones desactivadas en esta edición personalizada. Descarga la nueva versión desde la página del proyecto si quieres actualizar.",
+            "Updates are disabled in this custom edition. Download the new version from the project page if you want to update.",
+            "Actualizaciones desactivadas en esta edición personalizada. Descarga la nueva versión desde la página del proyecto si quieres actualizar."),
         ["profile"] = L.T("Compte (profil)", "Account (profile)", "Cuenta (perfil)"),
         ["demos"] = L.T("Dossier des replays", "Replays folder", "Carpeta de repeticiones"),
         ["demosMissing"] = L.T("Introuvable : Fortnite le crée à la première partie enregistrée.", "Not found: Fortnite creates it with the first recorded match.", "No encontrada: Fortnite la crea con la primera partida grabada."),
@@ -116,6 +120,9 @@ public static class GuiPage
         ["add"] = L.T("Ajouter {0} coffres", "Add {0} chests", "Añadir {0} cofres"),
         ["estimateTooFew"] = L.T("Il faut au moins {0} parties comptées pour une moyenne fiable.", "At least {0} counted matches are needed for a reliable average.", "Hacen falta al menos {0} partidas contadas para una media fiable."),
         ["estimateNothing"] = L.T("Rien à ajouter : tes parties comptées couvrent déjà ce nombre.", "Nothing to add: your counted matches already cover that number.", "Nada que añadir: tus partidas contadas ya cubren ese número."),
+        ["estimateText"] = L.T("({0} − {1} ya contadas) × {2} cofres de media = {3} cofres (sustituye la estimación anterior)",
+            "({0} − {1} already counted) × {2} chests on average = {3} chests (replaces the previous estimate)",
+            "({0} − {1} ya contadas) × {2} cofres de media = {3} cofres (sustituye la estimación anterior)"),
         ["dataFolder"] = L.T("Ouvrir le dossier des données", "Open the data folder", "Abrir la carpeta de datos"),
         ["errorLog"] = L.T("Ouvrir le journal d'erreurs", "Open the error log", "Abrir el registro de errores"),
         ["issue"] = L.T("Signaler un problème (GitHub)", "Report a problem (GitHub)", "Informar de un problema (GitHub)"),
@@ -123,14 +130,18 @@ public static class GuiPage
         ["helpText"] = L.T("Le compteur lit les replays que Fortnite enregistre et compte tes coffres quelques secondes après chaque partie (Battle Royale de la saison seulement). Laisse-le ouvert pendant que tu joues : tu peux réduire la fenêtre, il continue de compter.",
             "The counter reads the replays Fortnite saves and counts your chests a few seconds after each match (the season's Battle Royale only). Keep it open while you play: you can minimize the window, it keeps counting.",
             "El contador lee las repeticiones que guarda Fortnite y cuenta tus cofres unos segundos después de cada partida (solo el Battle Royale de la temporada). Déjalo abierto mientras juegas: puedes minimizar la ventana, sigue contando."),
-        ["uninstall"] = L.T("Désinstaller ChestCounter", "Uninstall ChestCounter", "Desinstalar ChestCounter"),
+        ["uninstall"] = L.T("Desinstalar OpenChestForToken By denisaurio", "Uninstall OpenChestForToken By denisaurio", "Desinstalar OpenChestForToken By denisaurio"),
         ["keepData"] = L.T("Garder mon historique et mes réglages", "Keep my history and settings", "Conservar mi historial y mis ajustes"),
         ["deleteData"] = L.T("Tout supprimer", "Delete everything", "Borrarlo todo"),
-        ["uninstallConfirm"] = L.T("Désinstaller maintenant ? Le compteur se ferme et ChestCounter.exe est supprimé.", "Uninstall now? The counter closes and ChestCounter.exe is deleted.", "¿Desinstalar ahora? El contador se cierra y se borra ChestCounter.exe."),
+        ["uninstallConfirm"] = L.T("¿Desinstalar ahora? La aplicación se cierra y se borra OpenChestForToken By denisaurio.exe.",
+            "Uninstall now? The app closes and OpenChestForToken By denisaurio.exe is deleted.",
+            "¿Desinstalar ahora? La aplicación se cierra y se borra OpenChestForToken By denisaurio.exe."),
         ["quit"] = L.T("Quitter le compteur", "Quit the counter", "Salir del contador"),
         ["quitConfirm"] = L.T("Arrêter le compteur ? Les parties jouées ensuite ne seront comptées qu'à sa prochaine ouverture.", "Stop the counter? Matches played afterwards are only counted when it is opened again.", "¿Detener el contador? Las partidas jugadas después solo se cuentan cuando se vuelva a abrir."),
         ["closed"] = L.T("Le compteur est arrêté. Tu peux fermer cette fenêtre.", "The counter is stopped. You can close this window.", "El contador está detenido. Puedes cerrar esta ventana."),
-        ["offline"] = L.T("Le compteur ne répond plus (fermé ?). Relance ChestCounter.exe.", "The counter does not answer (closed?). Start ChestCounter.exe again.", "El contador no responde (¿cerrado?). Vuelve a abrir ChestCounter.exe."),
+        ["offline"] = L.T("La aplicación no responde (¿cerrada?). Vuelve a abrir OpenChestForToken By denisaurio.exe.",
+            "The app does not answer (closed?). Start OpenChestForToken By denisaurio.exe again.",
+            "La aplicación no responde (¿cerrada?). Vuelve a abrir OpenChestForToken By denisaurio.exe."),
         ["footer"] = L.T("Fermer cette fenêtre ne coupe pas le compteur.", "Closing this window does not stop the counter.", "Cerrar esta ventana no detiene el contador."),
 
         // ---- Custom edition ------------------------------------------------------------------------------
@@ -149,16 +160,17 @@ public static class GuiPage
         ["qAdd"] = L.T("Añadir al total", "Add to total", "Añadir al total"),
         ["qAdded"] = L.T("Añadido. Puedes quitarlo con el lápiz del total.", "Added. You can remove it with the pencil of the total.", "Añadido. Puedes quitarlo con el lápiz del total."),
 
-        ["mapTitle"] = L.T("Mapa esquemático", "Schematic map", "Mapa esquemático"),
-        ["mapHelp"] = L.T("Mapa original editable, no una copia oficial. Ajusta los nombres, cofres y bóvedas de cada zona.",
-            "Editable original map, not an official copy. Adjust names, chests and vaults of each area.",
-            "Mapa original editable, no una copia oficial. Ajusta los nombres, cofres y bóvedas de cada zona."),
-        ["mapTotals"] = L.T("Zonas: {0} cofres · {1} bóvedas", "Areas: {0} chests · {1} vaults", "Zonas: {0} cofres · {1} bóvedas"),
+        ["mapTitle"] = L.T("Mapa real de Fortnite", "Real Fortnite map", "Mapa real de Fortnite"),
+        ["mapHelp"] = L.T("Mapa real de Battle Royale con pines basados en Fortnite.GG. Arrastra un pin para moverlo, cambia su nombre o sus números, añade o borra pines y guarda. Fortnite.GG no es afiliado a esta aplicación.",
+            "Real Battle Royale map with pins based on Fortnite.GG. Drag a pin to move it, rename it or change its numbers, add or delete pins, and save. Fortnite.GG is not affiliated with this app.",
+            "Mapa real de Battle Royale con pines basados en Fortnite.GG. Arrastra un pin para moverlo, cambia su nombre o sus números, añade o borra pines y guarda. Fortnite.GG no es afiliado a esta aplicación."),
+        ["mapTotals"] = L.T("Pines: {0} cofres · {1} bóvedas", "Pins: {0} chests · {1} vaults", "Pines: {0} cofres · {1} bóvedas"),
+        ["mapDrag"] = L.T("Arrastra los pines sobre el mapa", "Drag the pins on the map", "Arrastra los pines sobre el mapa"),
         ["poiName"] = L.T("Nombre", "Name", "Nombre"),
         ["mapChests"] = L.T("cofres", "chests", "cofres"),
         ["mapVaults"] = L.T("bóvedas", "vaults", "bóvedas"),
         ["mapRisk"] = L.T("Riesgo (1-5)", "Risk (1-5)", "Riesgo (1-5)"),
-        ["mapAdd"] = L.T("Añadir zona", "Add area", "Añadir zona"),
+        ["mapAdd"] = L.T("Añadir pin", "Add pin", "Añadir pin"),
         ["mapDelete"] = L.T("Borrar", "Delete", "Borrar"),
         ["mapSave"] = L.T("Guardar mapa", "Save map", "Guardar mapa"),
         ["mapSaved"] = L.T("Mapa guardado", "Map saved", "Mapa guardado"),
@@ -177,13 +189,13 @@ public static class GuiPage
         ["rewardNone"] = L.T("Aún no hay recompensas publicadas.", "No rewards published yet.", "Aún no hay recompensas publicadas."),
 
         ["charTitle"] = L.T("Elige tu compañera", "Choose your companion", "Elige tu compañera"),
-        ["charHelp"] = L.T("Seis compañeras onichan: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya. Hablan con la voz del sistema.",
-            "Six kawaii companions: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo and Kanon Shibuya. They speak with the system voice.",
-            "Seis compañeras onichan: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya. Hablan con la voz del sistema."),
+        ["charHelp"] = L.T("Seis compañeras onichan: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya, con arte cuadrado recortado y una voz distinta cada una.",
+            "Six kawaii companions: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo and Kanon Shibuya, with square cut-out art and a different voice each.",
+            "Seis compañeras onichan: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya, con arte cuadrado recortado y una voz distinta cada una."),
         ["voice"] = L.T("Voz al abrir cofres", "Voice on chest opening", "Voz al abrir cofres"),
-        ["voiceHelp"] = L.T("Usa la síntesis de voz de Windows. Elige una voz en español en Ajustes de Windows si quieres.",
-            "Uses Windows speech synthesis. Pick a Spanish voice in Windows Settings if you want.",
-            "Usa la síntesis de voz de Windows. Elige una voz en español en Ajustes de Windows si quieres."),
+        ["voiceHelp"] = L.T("Cada compañera tiene su tono, ritmo y volumen. Por defecto se usa la síntesis de voz de Windows; puedes crear voces propias en fish.audio con tu clave API y añadirlas como archivos de audio en tu perfil.",
+            "Each companion has its own pitch, rhythm and volume. Windows speech synthesis is used by default; you can create your own voices at fish.audio with your API key and add them as audio files in your profile.",
+            "Cada compañera tiene su tono, ritmo y volumen. Por defecto se usa la síntesis de voz de Windows; puedes crear voces propias en fish.audio con tu clave API y añadirlas como archivos de audio en tu perfil."),
         ["overlayChar"] = L.T("Compañera en el overlay", "Companion on the overlay", "Compañera en el overlay"),
         ["overlayCharHelp"] = L.T("Dibuja a la compañera junto a los contadores, en pantalla y en OBS.",
             "Draws the companion next to the counters, on screen and in OBS.",
@@ -197,15 +209,21 @@ public static class GuiPage
         ["tutNext"] = L.T("Siguiente", "Next", "Siguiente"),
         ["tutPrev"] = L.T("Anterior", "Previous", "Anterior"),
         ["tutAuto"] = L.T("Reproducir solo", "Auto play", "Reproducir solo"),
+        ["tutPause"] = L.T("Pausar", "Pause", "Pausar"),
+        ["tutResume"] = L.T("Continuar", "Resume", "Continuar"),
         ["tutStop"] = L.T("Parar", "Stop", "Parar"),
+        ["tutDone"] = L.T("¡Tutorial completado! Ya sabes usar OpenChestForToken By denisaurio. Puedes volver a verlo cuando quieras.",
+            "Tutorial complete! You now know how to use OpenChestForToken By denisaurio. You can watch it again any time.",
+            "¡Tutorial completado! Ya sabes usar OpenChestForToken By denisaurio. Puedes volver a verlo cuando quieras."),
+        ["tutRestart"] = L.T("Ver de nuevo", "Watch again", "Ver de nuevo"),
         ["t1h"] = L.T("1. Activa las repeticiones", "1. Turn on replays", "1. Activa las repeticiones"),
         ["t1b"] = L.T("En Fortnite: Ajustes → Juego → Repeticiones → Grabar repeticiones. Sin esto no hay cofres que contar.",
             "In Fortnite: Settings → Game → Replays → Record Replays. Without this there is nothing to count.",
             "En Fortnite: Ajustes → Juego → Repeticiones → Grabar repeticiones. Sin esto no hay cofres que contar."),
         ["t2h"] = L.T("2. Deja el contador abierto", "2. Keep the counter open", "2. Deja el contador abierto"),
-        ["t2b"] = L.T("Abre ChestCounter.exe antes de jugar. Puedes minimizarlo: sigue contando cada partida al terminar.",
-            "Open ChestCounter.exe before playing. You can minimize it: it still counts every match after it ends.",
-            "Abre ChestCounter.exe antes de jugar. Puedes minimizarlo: sigue contando cada partida al terminar."),
+        ["t2b"] = L.T("Abre OpenChestForToken By denisaurio.exe antes de jugar. Puedes minimizarlo: sigue contando cada partida al terminar. Nada se abre solo sin tu confirmación.",
+            "Open OpenChestForToken By denisaurio.exe before playing. You can minimize it: it still counts every match after it ends. Nothing starts by itself without your confirmation.",
+            "Abre OpenChestForToken By denisaurio.exe antes de jugar. Puedes minimizarlo: sigue contando cada partida al terminar. Nada se abre solo sin tu confirmación."),
         ["t3h"] = L.T("3. Mira tus números", "3. Read your numbers", "3. Mira tus números"),
         ["t3b"] = L.T("En Inicio ves el total, la sesión, la última partida y la media. El lápiz añade cofres antiguos o una estimación.",
             "Home shows the total, session, last match and average. The pencil adds older chests or an estimate.",
@@ -215,9 +233,9 @@ public static class GuiPage
             "In Companions pick Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo or Kanon Shibuya. Every chest triggers a reaction with its voice.",
             "En Compañeras eliges entre Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya. Cada cofre abre una reacción con su voz."),
         ["t5h"] = L.T("5. Mapa y recompensas", "5. Map and rewards", "5. Mapa y recompensas"),
-        ["t5b"] = L.T("Marca «tengo» y «quiero», elige tu espíritu y el asistente te propone dónde caer y una ruta.",
-            "Tick 'have' and 'want', choose your mood and the assistant suggests where to drop and a route.",
-            "Marca «tengo» y «quiero», elige tu espíritu y el asistente te propone dónde caer y una ruta."),
+        ["t5b"] = L.T("En Mapa arrastra los pines del mapa real, añade los tuyos y guarda. Marca «tengo» y «quiero» en las recompensas, elige tu espíritu y el asistente te propone dónde caer y una ruta.",
+            "On the real Map tab, drag pins, add your own and save. Tick 'have' and 'want' on rewards, choose your mood and the assistant suggests where to drop and a route.",
+            "En Mapa arrastra los pines del mapa real, añade los tuyos y guarda. Marca «tengo» y «quiero» en las recompensas, elige tu espíritu y el asistente te propone dónde caer y una ruta."),
         ["t6h"] = L.T("6. Overlay y seguridad", "6. Overlay and safety", "6. Overlay y seguridad"),
         ["t6b"] = L.T("El overlay se ve sobre Fortnite en pantalla completa en ventana. Nada se abre solo: la opción «abrir con Fortnite» pide confirmación.",
             "The overlay shows over Fortnite in windowed fullscreen. Nothing starts by itself: 'open with Fortnite' asks for confirmation.",
@@ -232,11 +250,15 @@ public static class GuiPage
             "¿Permitir que el contador se abra automáticamente con Fortnite? Podrás desactivarlo aquí mismo."),
     };
 
-    public static string Html(string token) => Template.Replace("__TOKEN__", token).Replace("__FONT__", ReportWriter.FontFaceCss).Replace("__PENCIL__", ReportWriter.PencilIcon);
+    public static string Html(string token) => Template
+        .Replace("__TOKEN__", token)
+        .Replace("__APPNAME__", AppInfo.AppName)
+        .Replace("__FONT__", ReportWriter.FontFaceCss)
+        .Replace("__PENCIL__", ReportWriter.PencilIcon);
 
     private const string Template = """
         <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Chest Counter</title>
+        <title>__APPNAME__</title>
         <style>__FONT__
         :root{--bg:#0f1b24;--ink:#efe2c4;--muted:#b8b0a0;--title:#f0c057;--card:#f2e6c9;--cink:#2a1c0f;--cmuted:#6b5a44;--line:#d8c59c;--track:#e4d3ad;--gold:#c9a24f;--team:#1f7f7a;--warn:#a3361f}
         @media (prefers-color-scheme:light){:root{--bg:#efe4c9;--ink:#2a1c0f;--muted:#6b5a44;--title:#7a4a1e;--card:#fffaf0;--line:#e2d2ae;--track:#efe2c4}}
@@ -335,12 +357,14 @@ public static class GuiPage
         .quickgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--cmuted);font-weight:600}
         .quickgrid input{min-width:0}
         .quickline{margin-top:10px;font-weight:700;color:var(--cink)}
-        .maparea{position:relative;height:360px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#23414a,#12232d)}
-        .maparea:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(242,230,201,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,230,201,.09) 1px,transparent 1px);background-size:10% 10%}
+        .maparea{position:relative;width:100%;aspect-ratio:1550/909;border:1px solid var(--line);border-radius:12px;overflow:hidden;background-color:#1b2b38;background-image:url('/asset/fortnite-map.png?t=__TOKEN__');background-size:contain;background-position:center;background-repeat:no-repeat;touch-action:none}
         .maparea .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-        .poi{position:absolute;transform:translate(-50%,-50%);z-index:2;min-height:28px;padding:4px 8px;border-radius:999px;border:2px solid var(--poi,#c9a24f);background:#fffaf0;color:#2a1c0f;font:700 12px "Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-        .poi.best{border-color:#ffd36a;background:#7a4a1e;color:#ffd36a;box-shadow:0 0 0 4px rgba(255,211,106,.25)}
-        .poi.sel{outline:3px solid #1f7f7a;outline-offset:2px}
+        .poi{position:absolute;transform:translate(-50%,-100%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border:0;background:none;color:#3a2430;font:700 11px "Segoe UI",system-ui,sans-serif;cursor:grab;white-space:nowrap;touch-action:none}
+        .poi img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
+        .poi span{padding:1px 6px;border-radius:999px;border:1px solid var(--poi,#c9a24f);background:#fffaf0;color:#2a1c0f;font-size:11px;line-height:1.3;pointer-events:none}
+        .poi.best span{border-color:#ffd36a;background:#7a4a1e;color:#ffd36a;box-shadow:0 0 0 3px rgba(255,211,106,.25)}
+        .poi.sel span{outline:3px solid #1f7f7a;outline-offset:2px}
+        .poi:active{cursor:grabbing}
         .mapgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px}
         @media (max-width:820px){.mapgrid{grid-template-columns:1fr}}
         .poilist{max-height:360px;overflow:auto}
@@ -358,7 +382,8 @@ public static class GuiPage
         .charcard.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,79,.25)}
         .charcard .wavatar{margin:0 auto 8px}
         .rewardlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-        .reward{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fffaf0;color:var(--cink)}
+        .reward{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fffaf0;color:var(--cink)}
+        .reward img.rimg{width:48px;height:48px;flex:none;object-fit:contain;border-radius:10px;background:#fff0f6;border:1px solid #f8d2e4}
         .reward.want{border-color:#e2702f;box-shadow:inset 4px 0 0 #e2702f}
         .reward .rn{flex:1;min-width:0;font-size:13px;font-weight:600}
         .reward label{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--cmuted)}
@@ -379,6 +404,7 @@ public static class GuiPage
         .tutdots{display:flex;gap:6px;margin:12px 0}
         .tutdots button{width:12px;height:12px;padding:0;border:1px solid var(--gold);border-radius:50%;background:transparent;cursor:pointer}
         .tutdots button.on{background:var(--gold)}
+        .tutdone{margin-top:10px;padding:10px 12px;border-radius:12px;background:#ffe4ef;color:#a5365f;font-weight:700}
         .tutbody h3{color:#7a4a1e;margin:0 0 8px}
         @media (max-width:640px){.row{flex-direction:column;align-items:flex-start}}
         /* The counter's own window: its title bar is drawn here (drag to move, double click to maximize). */
@@ -417,7 +443,7 @@ public static class GuiPage
         .brand img.logo{width:48px;height:48px;object-fit:contain;border-radius:14px;box-shadow:0 3px 10px rgba(231,84,128,.3);margin-right:10px}
         .pill{border-radius:999px;border:1px solid #ffd0e3}
         .wavatar{position:relative;width:92px;height:104px;flex:none;display:grid;place-items:center;animation:wb 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(231,84,128,.35))}
-        .wavatar img{width:100%;height:100%;object-fit:contain;object-position:bottom;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.9),rgba(255,204,229,.35) 68%,transparent 72%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 0 16px var(--glow)}
+        .wavatar img{width:100%;height:100%;object-fit:contain;object-position:center bottom;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 8px var(--glow))}
         .wavatar.mini{width:66px;height:74px}
         .wfallback{font-size:42px;color:var(--accent)}
         .wspark{position:absolute;top:-2px;right:-2px;color:var(--accent);opacity:0;font-size:18px}
@@ -425,10 +451,11 @@ public static class GuiPage
         .wavatar.cheer .wspark{opacity:1;animation:ws .45s linear infinite}
         .charcard.on{border-color:var(--title)!important;box-shadow:0 0 0 4px rgba(231,84,128,.2),0 8px 24px rgba(231,84,128,.16)!important}
         .reward.want{border-color:var(--title)!important;box-shadow:inset 4px 0 0 var(--title)}
-        .maparea{background:linear-gradient(160deg,#fff0f6,#e8e0ff);border-color:#f6c9dd}
-        .maparea:before{background-image:linear-gradient(rgba(231,84,128,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(231,84,128,.08) 1px,transparent 1px)}
-        .poi{background:#fff;border-color:var(--title);color:#a5365f}
-        .poi.best{background:var(--title);color:#fff}
+        .maparea{border-color:#f6c9dd;border-radius:18px;box-shadow:0 8px 24px rgba(231,84,128,.16)}
+        .poi span{background:#fff;border-color:var(--title);color:#a5365f}
+        .poi.best span{background:var(--title);color:#fff}
+        .sqplayers{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+        .sqplayers span{padding:2px 7px;border-radius:999px;background:#ffe4ef;color:#a5365f;font-size:11px;font-weight:700}
         .tutstage{background:radial-gradient(circle at 55% 30%,#ffe3f1,#f3e6ff 70%);border-color:var(--title)}
         .tutstage .hint,.tutbody h3{color:#a5365f!important}
         </style></head><body><div class="tbar"><div class="wctl">
@@ -439,7 +466,7 @@ public static class GuiPage
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="pirate" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
         const TOKEN='__TOKEN__';const TABS=['home','report','map','waifu','tutorial','overlay','settings','help'];
-        let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{return localStorage.getItem('cc-gui-tab')||'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false,mapDraft=null,mapSavedAt=0,selectedPoi=-1,quick=null,quickDoneAt=0,tutStep=0,tutTimer=null,lastPulse=null;
+        let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{return localStorage.getItem('cc-gui-tab')||'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false,mapDraft=null,mapSavedAt=0,selectedPoi=-1,quick=null,quickDoneAt=0,tutStep=0,tutTimer=null,tutPlaying=false,tutPaused=false,tutDone=false,dragPoi=null,lastPulse=null;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
         const host=window.chrome&&window.chrome.webview;let maximized=false;
@@ -452,12 +479,14 @@ public static class GuiPage
         const fmt=(s,...a)=>a.reduce((r,v,i)=>r.replace('{'+i+'}',v),s);
         async function api(action,value){const r=await fetch('/api/action',{method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/json'},body:JSON.stringify({action,value})});const j=await r.json();await refresh(true);return j.result}
         async function refresh(force){if(stopped)return;try{const r=await fetch('/api/state',{headers:{'X-Token':TOKEN}});S=await r.json();render(force)}catch(e){if(S){$('#app').innerHTML='<div class="card">'+esc(S.txt.offline)+'</div>';appHtml=null;$('#activityPane').classList.add('hidden')}}}
-        function busy(){const a=document.activeElement;return a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)}
+        function busy(){if(dragPoi)return true;const a=document.activeElement;return a&&a.closest&&a.closest('#view')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)}
         function busyHeader(){const a=document.activeElement;return a&&a.closest&&a.closest('#hdr')&&a.tagName==='SELECT'}
         function sw(id,on,act){return `<label class="switch"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="api('${act}',this.checked)"><span></span></label>`}
         function row(title,help,control){return `<div class="row"><div><div class="t">${title}</div>${help?`<div class="h">${help}</div>`:''}</div><div>${control}</div></div>`}
         function sel(act,value,opts){return `<select onchange="api('${act}',this.value)">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`}
-        function setTab(t){if(t!=='tutorial')tutStop();if('speechSynthesis' in window)speechSynthesis.cancel();tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true)}
+        function stopVoice(){if(voiceAudio){try{voiceAudio.pause();voiceAudio.currentTime=0}catch(e){}voiceAudio=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
+        function setTab(t){if(t!=='tutorial')tutStop();stopVoice();tab=t;try{localStorage.setItem('cc-gui-tab',t)}catch(e){}render(true)}
+        function tutStop(){if(tutTimer){clearInterval(tutTimer);tutTimer=null}tutPlaying=false;tutPaused=false;stopVoice()}
         function render(force){
           const T=S.txt;document.documentElement.lang=S.lang;
           // A chest was counted: the companion reacts in the interface and, if asked, speaks its own line.
@@ -528,7 +557,8 @@ public static class GuiPage
           h+=`<section class="tiles"><div class="tile hero"><button type="button" class="editbtn" onclick="openManual()" title="${esc(T.editChests)}" aria-label="${esc(T.editChests)}">__PENCIL__</button><div class="l">${esc(T.total)}</div><div class="v num">${esc(S.total)}</div><div class="l">${esc(T.totalSub)}${S.manual?'<br>'+esc(fmt(T.byHand,S.manualText.replace('+',''))):''}</div></div>
             <div class="tile"><div class="v num">${esc(S.session)}</div><div class="l">${esc(T.session)} · ${esc(S.sessionMatches)} ${esc(T.matches)}</div></div>
             <div class="tile"><div class="v num">${esc(S.last?S.last.chests:'—')}</div><div class="l">${esc(T.last)}${S.last?'<br>'+esc(S.last.when)+' · '+esc(S.last.mode):''}</div></div>
-            ${S.squad?`<div class="tile"><div class="v num">${esc(S.squad.total)}</div><div class="l">${esc(T.squad)}<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span><br>${esc(fmt(T.squadSub,S.squad.team))}</div></div>`:''}
+            ${S.squad?`<div class="tile"><div class="v num">${esc(S.squad.total)}</div><div class="l">${esc(T.squad)}<span class="badge" title="${esc(T.inaccurateWhy)}">${esc(T.inaccurate)}</span><br>${esc(fmt(T.squadSub,S.squad.team))}
+              ${(S.squad.players||[]).length?`<div class="sqplayers">${esc(fmt(T.squadPlayers,S.squad.players.map(p=>p.name+': '+p.chests).join(' · ')))}</div>`:''}</div></div>`:''}
             <div class="tile"><div class="v num">★ ${esc(S.treasures)}</div><div class="l">${esc(T.treasures)} · ${esc(S.matches)} ${esc(T.matches)} · ${esc(fmt(T.perMatch,S.average))}</div></div></section>`;
           h+=quickCard(T);
           h+=`<div class="actions"><button class="b main" onclick="setTab('report')">${esc(T.openReport)}</button>`;
@@ -555,7 +585,7 @@ public static class GuiPage
             ${S.profiles.length>1?row(esc(T.profile),'',sel('profile',S.profileKey,S.profiles.map(p=>[p.key,p.name+' ('+p.matches+' · '+p.chests+')']))):''}
             ${s.windowed?row(esc(T.tray),esc(T.trayHelp),sw('tr',s.minimizeToTray,'minimizeToTray')):''}
             ${s.canStartWithFortnite?row(esc(T.safeLaunch),esc(T.safeLaunchHelp),`<label class="switch"><input type="checkbox" id="sf" ${s.autoLaunchConfirmed?'checked':''} onchange="safeLaunchSwitch(this.checked)"><span></span></label>`):''}
-            ${row(esc(T.updates),'',sel('updateMode',s.updateMode,[['prompt',T.upPrompt],['auto',T.upAuto],['off',T.upOff]]))}
+            ${row(esc(T.updates),'',S.updatesOn?sel('updateMode',s.updateMode,[['prompt',T.upPrompt],['auto',T.upAuto],['off',T.upOff]]):esc(T.upDisabled))}
             <div class="row"><div style="flex:1"><div class="t">${esc(T.demos)}</div>${s.demosExists?'':`<div class="h">${esc(T.demosMissing)}</div>`}<div class="actions" style="margin-top:6px"><input type="text" id="demos" value="${esc(s.demos)}"><button class="b" onclick="api('demosFolder',$('#demos').value)">${esc(T.save)}</button></div></div></div></div>`;
           return h;
         }
@@ -573,8 +603,26 @@ public static class GuiPage
             <div class="actions"><input type="number" id="${p}career" min="0" placeholder="${esc(T.career)}" aria-label="${esc(T.career)}"><button class="b" onclick="doEstimate('${p}')">${esc(T.compute)}</button></div>
             <div class="estimate" id="${p}est">${estimate&&estimate.p===p?estimateHtml(T,p):''}</div>`;
         }
-        function estimateHtml(T,p){if(estimate.error)return esc(estimate.error);return esc(estimate.text)+`<div class="actions" style="margin-top:8px"><button class="b main" onclick="addEstimate('${p}')">${esc(fmt(T.add,estimate.chestsText))}</button></div>`}
-        async function doEstimate(p){const r=await api('estimate',parseInt($('#'+p+'career').value||'0',10));estimate=Object.assign({p},r);const e=$('#'+p+'est');if(e)e.innerHTML=estimateHtml(S.txt,p)}
+        function estimateHtml(T,p){
+          if(!estimate||estimate.p!==p)return '';
+          if(estimate.error)return esc(estimate.error);
+          return esc(estimate.text)+`<div class="actions" style="margin-top:8px"><button class="b main" onclick="addEstimate('${p}')">${esc(fmt(T.add,estimate.chestsText))}</button></div>`;
+        }
+        // Computed in the page: no round trip, no refresh of the dialog, and no silent button.
+        function doEstimate(p){
+          const T=S.txt,b=S.estimateBase||{counted:0,average:0,min:10},input=$('#'+p+'career');
+          const career=Math.max(0,Math.floor(num(input&&input.value,0)));
+          estimate={p,career,chests:0};
+          if(b.counted<b.min)estimate.error=fmt(T.estimateTooFew,b.min);
+          else if(career<=b.counted)estimate.error=T.estimateNothing;
+          else{
+            estimate.chests=Math.round((career-b.counted)*b.average);
+            estimate.chestsText=fmtNum(estimate.chests);
+            let avg='0';try{avg=new Intl.NumberFormat(S.lang||'es',{maximumFractionDigits:1}).format(b.average)}catch(e){avg=String(b.average)}
+            estimate.text=fmt(T.estimateText,fmtNum(career),fmtNum(b.counted),avg,estimate.chestsText);
+          }
+          const e=$('#'+p+'est');if(e)e.innerHTML=estimateHtml(T,p);
+        }
         async function addManual(p){const i=$('#'+p+'manual'),w=$('#'+p+'week'),n=parseInt(i&&i.value||'0',10);if(!n){if(i)i.focus();return}await api('manualAdd',{chests:n,thisWeek:!!(w&&w.checked)});redrawManual(p)}
         async function addEstimate(p){if(!estimate||estimate.error)return;await api('manualEstimate',{chests:estimate.chests,career:estimate.career});redrawManual(p)}
         async function removeManual(p,id){await api('manualRemove',id);redrawManual(p)}
@@ -594,7 +642,8 @@ public static class GuiPage
         async function copyObs(){await api('copyObsPath');copied=true;render(true);setTimeout(()=>{copied=false;render(true)},2000)}
 
         // ---- Custom edition: shared helpers ---------------------------------------------------------------
-        const fmtNum=n=>{try{return new Intl.NumberFormat(S&&S.lang||'es').format(n)}catch(e){return String(n)}};
+        // Whole chests only: 400, never 400.00 (or 400,00).
+        const fmtNum=n=>{try{return new Intl.NumberFormat(S&&S.lang||'es',{maximumFractionDigits:0}).format(n)}catch(e){return String(Math.round(Number(n)||0))}};
         const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d};
         const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
         function themeOf(id){
@@ -608,9 +657,21 @@ public static class GuiPage
           </div>`;
         }
         function cheer(){document.querySelectorAll('.wavatar').forEach(a=>{a.classList.remove('cheer');void a.offsetWidth;a.classList.add('cheer');setTimeout(()=>a.classList.remove('cheer'),1900)})}
+        // Companions speak with their own fish.audio clip; Windows TTS is only a fallback.
+        let voiceAudio=null;
         function speak(text){
+          const t=themeOf(S.waifu&&S.waifu.style);
+          if(!t||!t.id)return;
+          stopVoice();
+          try{
+            voiceAudio=new Audio('/asset/voice/'+encodeURIComponent(t.id)+'.mp3?t='+TOKEN);
+            voiceAudio.volume=t.volume;
+            voiceAudio.play().catch(()=>ttsSpeak(text,t));
+          }catch(e){ttsSpeak(text,t)}
+        }
+        function ttsSpeak(text,t){
           if(!text||!('speechSynthesis' in window))return;
-          try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),t=themeOf(S.waifu.style);
+          try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
             u.lang=S.lang==='es'?'es-ES':S.lang==='fr'?'fr-FR':'en-US';
             u.pitch=t.pitch;u.rate=t.rate;u.volume=t.volume;speechSynthesis.speak(u);
           }catch(e){}
@@ -659,7 +720,7 @@ public static class GuiPage
           const stops=[best].concat(route).filter(Boolean);
           const lines=stops.slice(1).map((p,i)=>`<line x1="${stops[i].x}" y1="${stops[i].y}" x2="${p.x}" y2="${p.y}" stroke="#ffd36a" stroke-width=".6" stroke-dasharray="1.5 1" opacity=".9"/>`).join('');
           const accent=themeOf(S.waifu.style).accent;
-          const marks=pois.map((p,i)=>`<button type="button" class="poi ${best&&best.name===p.name?'best':''} ${selectedPoi===i?'sel':''}" style="left:${p.x}%;top:${p.y}%;--poi:${esc(accent)}" onclick="focusPoi(${i})" title="${esc(p.name)} · ${p.chests} ${esc(T.mapChests)} · ${p.vaults} ${esc(T.mapVaults)}">${esc(p.name)}</button>`).join('');
+          const marks=pois.map((p,i)=>`<button type="button" class="poi ${best&&best.name===p.name?'best':''} ${selectedPoi===i?'sel':''}" style="left:${p.x}%;top:${p.y}%;--poi:${esc(accent)}" data-poi="${i}" title="${esc(T.mapDrag)} · ${esc(p.name)} · ${p.chests} ${esc(T.mapChests)} · ${p.vaults} ${esc(T.mapVaults)}"><img src="/asset/${esc(m.pin||'map-pin-cutout.png')}?t=${TOKEN}" alt=""><span>${esc(p.name)}</span></button>`).join('');
           const rows=pois.map((p,i)=>`<div class="poirow" id="poi${i}"><div class="fields">
             <label>${esc(T.poiName)}<input class="pn" type="text" value="${esc(p.name)}" data-f="name"></label>
             <label>X<input type="number" min="0" max="100" value="${p.x}" data-f="x"></label>
@@ -672,12 +733,13 @@ public static class GuiPage
           const totals={chests:pois.reduce((s,p)=>s+p.chests,0),vaults:pois.reduce((s,p)=>s+p.vaults,0)};
           const rewards=S.rewards||[];
           const rewardHtml=rewards.length?`<div class="rewardlist">${rewards.map(r=>`<div class="reward ${r.Wanted?'want':''}">
+            ${r.Image?`<img class="rimg" src="/asset/${esc(r.Image)}?t=${TOKEN}" alt="" loading="lazy">`:''}
             <label title="${esc(T.want)}"><input type="checkbox" ${r.Wanted?'checked':''} onchange="toggleReward('${esc(r.Id)}')">${esc(T.want)}</label>
             <label title="${esc(T.have)}"><input type="checkbox" ${r.Obtained?'checked':''} onchange="toggleObtained('${esc(r.Id)}',this.checked)">${esc(T.have)}</label>
             <span class="rn">${esc(r.Name)}</span></div>`).join('')}</div>`:`<p class="note">${esc(T.rewardNone)}</p>`;
           return `<section><h2 class="pirate">${esc(T.mapTitle)}</h2><p class="note" style="color:var(--cmuted);margin-top:0">${esc(T.mapHelp)}</p>
-            <div class="card"><b>${esc(fmt(T.mapTotals,totals.chests,totals.vaults))}</b></div>
-            <div class="mapgrid" style="margin-top:12px"><div class="maparea">
+            <div class="card"><b>${esc(fmt(T.mapTotals,totals.chests,totals.vaults))}</b> · ${esc(T.mapDrag)}</div>
+            <div class="mapgrid" style="margin-top:12px"><div class="maparea" id="maparea">
               <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${marks}
             </div><div>
               <div class="card">${row(esc(T.mood),esc(T.moodHelp),sel('dropMood',m.mood,m.moods.map(x=>[x[0],x[1]])))}
@@ -690,6 +752,29 @@ public static class GuiPage
             <section style="margin-top:20px"><h2 class="pirate">${esc(T.rewardsTitle)}</h2><p class="note" style="color:var(--cmuted);margin-top:0">${esc(T.rewardHelp)}</p>${rewardHtml}</section>`;
         }
         function focusPoi(i){selectedPoi=i;render(true);requestAnimationFrame(()=>{const el=$('#poi'+i);if(el)el.scrollIntoView({block:'center'})})}
+        // Drag a pin over the real map: the draft follows the pointer and the X/Y fields stay in sync. "Guardar mapa" persists it.
+        document.addEventListener('pointerdown',e=>{
+          const b=e.target&&e.target.closest&&e.target.closest('.poi[data-poi]');
+          if(!b||!S)return;
+          dragPoi={i:Number(b.dataset.poi),area:$('#maparea'),el:b};
+          selectedPoi=dragPoi.i;
+          e.preventDefault();
+          try{b.setPointerCapture(e.pointerId)}catch(err){}
+        });
+        document.addEventListener('pointermove',e=>{
+          if(!dragPoi||!dragPoi.area)return;
+          const a=dragPoi.area.getBoundingClientRect();
+          if(!a.width||!a.height)return;
+          const list=mapPois(),p=list[dragPoi.i];
+          if(!p)return;
+          p.x=+clamp((e.clientX-a.left)/a.width*100,0,100).toFixed(1);
+          p.y=+clamp((e.clientY-a.top)/a.height*100,0,100).toFixed(1);
+          mapDraft=list;
+          dragPoi.el.style.left=p.x+'%';dragPoi.el.style.top=p.y+'%';
+          const row=$('#poi'+dragPoi.i);
+          if(row){const xi=row.querySelector('[data-f="x"]'),yi=row.querySelector('[data-f="y"]');if(xi)xi.value=p.x;if(yi)yi.value=p.y}
+        });
+        ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{dragPoi=null}));
         function addPoi(){const list=mapPois();list.push({name:'Zona '+(list.length+1),x:50,y:50,chests:8,vaults:1,risk:3});mapDraft=list;selectedPoi=list.length-1;render(true)}
         function deletePoi(i){const list=mapPois();list.splice(i,1);mapDraft=list;selectedPoi=-1;render(true)}
         async function saveMap(){
@@ -725,12 +810,33 @@ public static class GuiPage
             <div class="tutwrap"><div class="tutstage s${tutStep+1}"><span class="hint">${esc(h)}</span><div class="floor"></div><div class="chest"></div>${avatarSvg(themeOf(S.waifu.style))}</div>
             <div class="tutbody card"><h3>${esc(h)}</h3><p>${esc(b)}</p>
               <div class="tutdots">${tutKeys.map((_,i)=>`<button class="${i===tutStep?'on':''}" onclick="tutGo(${i})" aria-label="${i+1}"></button>`).join('')}</div>
-              <div class="actions"><button class="b" onclick="tutGo(${Math.max(0,tutStep-1)})">${esc(T.tutPrev)}</button><button class="b main" onclick="tutGo(${Math.min(5,tutStep+1)})">${esc(T.tutNext)}</button>${tutTimer?`<button class="b" onclick="tutStop()">${esc(T.tutStop)}</button>`:`<button class="b" onclick="tutAuto()">${esc(T.tutAuto)}</button>`}</div>
+              <div class="actions"><button class="b" onclick="tutGo(${Math.max(0,tutStep-1)})">${esc(T.tutPrev)}</button><button class="b main" onclick="tutNext()">${esc(T.tutNext)}</button>
+                ${tutPlaying?`<button class="b" onclick="tutPause()">${esc(tutPaused?T.tutResume:T.tutPause)}</button><button class="b" onclick="tutStop()">${esc(T.tutStop)}</button>`:`<button class="b" onclick="tutAuto()">${esc(T.tutAuto)}</button>`}</div>
+              ${tutDone?`<div class="tutdone">${esc(T.tutDone)} <button class="b" onclick="tutRestart()">${esc(T.tutRestart)}</button></div>`:''}
             </div></div></section>`;
         }
-        function tutGo(i){tutStep=clamp(Math.round(i),0,5);render(true);if(tutTimer&&S)speak(S.txt[tutKeys[tutStep][1]])}
-        function tutAuto(){tutStop();tutTimer=setInterval(()=>{tutStep=(tutStep+1)%6;render(true);if(S)speak(S.txt[tutKeys[tutStep][1]])},6000);if(S)speak(S.txt[tutKeys[tutStep][1]])}
-        function tutStop(){if(tutTimer){clearInterval(tutTimer);tutTimer=null}}
+        function tutNext(){
+          if(tutStep>=5){tutDone=true;tutStop();render(true);return}
+          tutGo(tutStep+1);
+        }
+        function tutGo(i){tutStep=clamp(Math.round(i),0,5);tutDone=false;render(true);if(tutPlaying&&!tutPaused&&S)speak(S.txt[tutKeys[tutStep][1]])}
+        function tutAuto(){
+          tutStop();tutDone=false;tutPlaying=true;tutPaused=false;
+          tutTimer=setInterval(()=>{
+            if(tutPaused)return;
+            if(tutStep>=5){tutDone=true;tutStop();render(true);if(S)speak(S.txt.tutDone);return}
+            tutStep++;render(true);if(S)speak(S.txt[tutKeys[tutStep][1]]);
+          },6000);
+          render(true);if(S)speak(S.txt[tutKeys[tutStep][1]]);
+        }
+        function tutPause(){
+          tutPaused=!tutPaused;
+          if(voiceAudio){try{if(tutPaused)voiceAudio.pause();else voiceAudio.play().catch(()=>{})}catch(e){}}
+          if('speechSynthesis' in window){if(tutPaused)speechSynthesis.pause();else speechSynthesis.resume()}
+          render(true);
+        }
+        function tutRestart(){tutStop();tutStep=0;tutDone=false;render(true);if(S)speak(S.txt[tutKeys[0][1]])}
+
 
         // ---- Nothing starts by itself without an explicit confirmation ------------------------------------
         async function safeLaunchSwitch(on){if(on&&!confirm(S.txt.safeConfirm)){const el=$('#sf');if(el)el.checked=false;return}await api('autoLaunchConfirm',on)}

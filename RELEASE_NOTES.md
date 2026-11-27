@@ -1,45 +1,51 @@
-**English** · Download **`ChestCounter.exe`** below and run it. Nothing to install. Already using it? The counter offers the update on its home tab: **Install version 1.5.1** in 1.4.0 (arrow keys, then Enter), the **Install** button in 1.5.0. Your history and settings are kept.
+**English** · Download **`OpenChestForToken By denisaurio.exe`** from the [latest release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) and run it. One single-file executable, no extra asset files, nothing to install. This custom edition has its updater disabled, so get new versions from GitHub yourself.
 
-> **Turn on replays in Fortnite first**: *Settings → Game → Replays → Record Replays: On*. The tool only reads these replay files: no game modification, no access to the game's memory. It only goes online to GitHub: the check for a new version (can be turned off) and, once, the treasure pictures.
+> **Turn on replays in Fortnite first**: *Settings → Game → Replays → Record Replays: On*. The app only reads these replay files (read-only): no game modification, no memory access. Open with Fortnite stays off until you explicitly confirm it.
 
-**What's new in 1.5.1**
-- **Clearer chances**: a chest only gives the treasure of its week, so the weekly treasures (gold outfit, vehicle & decal, pickaxe or back bling, jam track, loading screen) now count this week's chests only: their chance is lower than in 1.5.0, and right. A word for each chance (*Likely*, *Almost certain*…), never "100%", this week's items with their picture, and countdowns until they leave and until the next Treasure Hour (thanks koiseka, #23)
-- **Times**: in Settings, times in local time or UTC, with a 12- or 24-hour clock (#23)
-- **Overlay**: the last match stays shown during the next one, and a red dot next to the total says a match is in progress
-- **Chests added by hand** (the pencil of *Chests in total*): each number is now added to the previous ones, a list shows every addition with a cross to undo it, and *Opened this week* makes them count in this week's chances. A new estimate from the Career tab replaces the previous one (#27)
-- **Fixes**: closed chests you break without touching them are counted again (1.5.0 missed them; the replays still on your PC are analyzed again). The Activity log no longer jumps back to the top (thanks tbpg58, #24). A quick click on a tab is no longer lost, and the edit box no longer closes when you release the mouse outside it
-- Coming from 1.4.0? 1.5.0 brought the window, *Your chances*, the squad total and much more: see [the 1.5.0 notes](https://github.com/LED-N/Fortnite-ChestCounter/releases/tag/v1.5.0)
+**What's new in 1.7.0**
+- **Real map**: the **Mapa** tab shows the actual Fortnite Battle Royale map. Pins based on **Fortnite.GG** POI data can be dragged, renamed, added, deleted and saved in your profile; the drop assistant and suggested route remain.
+- **Companions**: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo and Kanon Shibuya get new square cutout art, distinct voice parameters (pitch, rate, volume) and **embedded fish.audio clips** (synthetic clones and public library voices). No API key needed; Windows TTS is the fallback.
+- **Rewards**: cards with local images matched by reward title/ID, weeks 1–4 plus **Week 5 placeholders**, with have/want saved in your profile.
+- **Tutorial**: complete step-by-step flow with next/previous, dots, auto-play, stop, pause and a completion state.
+- **Manual `Calcular`**: fixed flow and integer display (400, not 400.00).
+- **Squad chests**: summed from real per-player replay data (*Cofres reales por jugador*). Caveat: replays only record what is within ~150 m of your player, so distant teammates' chests are missing.
+- **Look**: kawaii **Informe** styling matching the rest of the UI; the Inicio avatar no longer has a colored square backdrop.
+- **Uninstall**: a clear button in **Ayuda** deletes the exe while keeping your data, or deletes everything.
 
 Windows may show *"Windows protected your PC"* (unsigned exe): *More info → Run anyway*.
 
 ---
 
-**Français** · Télécharge **`ChestCounter.exe`** ci-dessous et lance-le. Rien à installer. Tu l'utilises déjà ? Le compteur propose la mise à jour dans son accueil : **Installer la version 1.5.1** dans la 1.4.0 (flèches, puis Entrée), le bouton **Installer** dans la 1.5.0. Ton historique et tes réglages sont conservés.
+**Français** · Télécharge **`OpenChestForToken By denisaurio.exe`** depuis la [dernière release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) et lance-le. Un seul exécutable, aucun fichier de ressources à côté, rien à installer. Les mises à jour automatiques sont désactivées dans cette édition : récupère les nouvelles versions sur GitHub.
 
-> **Active d'abord les rediffusions dans Fortnite** : *Paramètres → Jeu → Rediffusions → Enregistrer les rediffusions : Activé*. L'outil lit uniquement ces fichiers replay : aucune modification du jeu, aucun accès à la mémoire du jeu. Il ne se connecte qu'à GitHub : la vérification d'une nouvelle version (désactivable) et, une seule fois, les images des trésors.
+> **Active d'abord les rediffusions dans Fortnite** : *Paramètres → Jeu → Rediffusions → Enregistrer les rediffusions : Activé*. L'app lit uniquement ces fichiers en lecture seule : aucune modification du jeu, aucun accès à sa mémoire. L'ouverture avec Fortnite reste désactivée jusqu'à confirmation explicite.
 
-**Nouveautés de la 1.5.1**
-- **Des chances plus claires** : un coffre ne donne que le trésor de sa semaine, donc les trésors hebdo (tenue en or, véhicule et autocollant, pioche ou sac à dos, piste musicale, écran de chargement) ne comptent plus que les coffres de la semaine : leur chance est plus basse qu'en 1.5.0, et juste. Un mot pour chaque chance (*Probable*, *Presque sûr*…), jamais « 100 % », les objets de la semaine avec leur image, et des comptes à rebours jusqu'à leur départ et jusqu'à la prochaine heure du trésor (merci koiseka, #23)
-- **Heures** : dans Réglages, les heures en heure locale ou en UTC, sur 12 ou 24 heures (#23)
-- **Overlay** : la dernière partie reste affichée pendant la suivante, et un point rouge à côté du total indique qu'une partie est en cours
-- **Coffres ajoutés à la main** (le crayon de *Coffres au total*) : chaque nombre s'ajoute maintenant aux précédents, une liste montre chaque ajout avec une croix pour l'annuler, et *Ouverts cette semaine* les fait compter dans les chances de la semaine. Une nouvelle estimation depuis l'onglet Carrière remplace la précédente (#27)
-- **Corrections** : les coffres fermés que tu casses sans les toucher sont de nouveau comptés (la 1.5.0 les oubliait ; les replays encore sur ton PC sont réanalysés). Le journal d'activité ne remonte plus tout seul en haut (merci tbpg58, #24). Un clic rapide sur un onglet n'est plus perdu, et la fenêtre d'édition ne se ferme plus quand tu relâches la souris en dehors
-- Tu viens de la 1.4.0 ? La 1.5.0 a apporté la fenêtre, *Tes chances*, le total d'équipe et bien plus : voir [les notes de la 1.5.0](https://github.com/LED-N/Fortnite-ChestCounter/releases/tag/v1.5.0)
+**Nouveautés de la 1.7.0**
+- **Vraie carte** : l'onglet **Mapa** affiche la vraie carte Battle Royale de Fortnite. Les épingles issues des POI de **Fortnite.GG** se déplacent par glisser-déposer, se renomment, s'ajoutent, se suppriment et s'enregistrent dans le profil ; l'assistant de chute et la route restent.
+- **Compagnes** : Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo et Kanon Shibuya ont de nouveaux portraits carrés découpés et des paramètres de voix distincts (hauteur, vitesse, volume). Les voix intégrées utilisent la synthèse vocale Windows ; tu peux ajouter des voix **Fish Audio** avec **ta propre clé d'API** (aucune n'est pré-générée).
+- **Récompenses** : cartes avec images locales associées par titre/identifiant, semaines 1 à 4 et **marqueurs pour la semaine 5**, avec cases « j'ai / je veux » enregistrées dans le profil.
+- **Tutoriel** : parcours complet avec suivant/précédent, points, lecture auto, arrêt, pause et état « terminé ».
+- **Bouton `Calcular`** : flux corrigé et affichage en entiers (400, pas 400.00).
+- **Coffres d'équipe** : somme des données réelles par joueur des replays (*Cofres reales por jugador*). Attention : un replay n'enregistre que ce qui se passe à ~150 m de ton joueur.
+- **Style** : **Informe** kawaii comme le reste de l'interface ; l'avatar de **Inicio** n'a plus de fond carré coloré.
+- **Désinstallation** : un bouton clair dans **Ayuda** supprime l'exe en conservant les données ou supprime tout.
 
 Windows peut afficher « Windows a protégé votre ordinateur » (exe non signé) : *Informations complémentaires → Exécuter quand même*.
 
 ---
 
-**Español** · Descarga **`ChestCounter.exe`** aquí abajo y ejecútalo. No hay nada que instalar. ¿Ya lo usas? El contador ofrece la actualización en su inicio: **Instalar la versión 1.5.1** en la 1.4.0 (flechas, luego Intro), el botón **Instalar** en la 1.5.0. Tu historial y tus ajustes se conservan.
+**Español** · Descarga **`OpenChestForToken By denisaurio.exe`** desde la [última release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) y ejecútalo. Un único ejecutable, sin archivos extra, sin instalación. El actualizador está desactivado en esta edición: consigue las versiones nuevas en GitHub.
 
-> **Activa primero las repeticiones en Fortnite**: *Ajustes → Juego → Repeticiones → Grabar repeticiones: Activado*. La herramienta solo lee esos archivos de repetición: ninguna modificación del juego, ningún acceso a la memoria del juego. Solo se conecta a GitHub: la comprobación de una nueva versión (se puede desactivar) y, una sola vez, las imágenes de los tesoros.
+> **Activa primero las repeticiones en Fortnite**: *Ajustes → Juego → Repeticiones → Grabar repeticiones: Activado*. La app solo lee esos archivos en solo lectura: sin modificar el juego ni acceder a su memoria. Abrir con Fortnite sigue desactivado hasta que lo confirmes explícitamente.
 
-**Novedades de la 1.5.1**
-- **Probabilidades más claras**: un cofre solo da el tesoro de su semana, así que los tesoros semanales (traje de oro, vehículo y adhesivo, pico o mochila, pista musical, pantalla de carga) solo cuentan los cofres de esta semana: su probabilidad es más baja que en la 1.5.0, y correcta. Una palabra para cada probabilidad (*Probable*, *Casi seguro*…), nunca «100 %», los objetos de la semana con su imagen, y cuentas atrás hasta que se van y hasta la próxima hora del tesoro (gracias koiseka, #23)
-- **Horas**: en Ajustes, las horas en hora local o en UTC, con reloj de 12 o 24 horas (#23)
-- **Overlay**: la última partida sigue visible durante la siguiente, y un punto rojo junto al total indica que hay una partida en curso
-- **Cofres añadidos a mano** (el lápiz de *Cofres en total*): cada número se suma ahora a los anteriores, una lista muestra cada añadido con una cruz para anularlo, y *Abiertos esta semana* los hace contar en las probabilidades de la semana. Una nueva estimación desde la pestaña Carrera sustituye a la anterior (#27)
-- **Correcciones**: los cofres cerrados que rompes sin tocarlos vuelven a contarse (la 1.5.0 los olvidaba; las repeticiones que siguen en tu PC se analizan de nuevo). El registro de Actividad ya no vuelve solo arriba (gracias tbpg58, #24). Un clic rápido en una pestaña ya no se pierde, y la ventana de edición ya no se cierra al soltar el ratón fuera de ella
-- ¿Vienes de la 1.4.0? La 1.5.0 trajo la ventana, *Tus probabilidades*, el total del equipo y mucho más: mira [las notas de la 1.5.0](https://github.com/LED-N/Fortnite-ChestCounter/releases/tag/v1.5.0)
+**Novedades de la 1.7.0**
+- **Mapa real**: la pestaña **Mapa** muestra el mapa auténtico de Fortnite Battle Royale. Las chinchetas basadas en POI de **Fortnite.GG** se arrastran, renombran, añaden, borran y guardan en el perfil; siguen el asistente de caída y la ruta.
+- **Compañeras**: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya estrenan arte cuadrado recortado, parámetros de voz propios (tono, velocidad y volumen) y **clips de fish.audio integrados** (clones sintéticos y voces públicas). Sin clave de API; si falla el clip se usa la voz de Windows.
+- **Recompensas**: tarjetas con imágenes locales por título/ID, semanas 1-4 y **marcadores de la semana 5**, con *tengo/quiero* guardado en el perfil.
+- **Tutorial** completo: siguiente/anterior, puntos, reproducción automática, parar, pausa y estado de completado.
+- **`Calcular` manual**: flujo corregido y visualización de números enteros (400, no 400.00).
+- **Cofres del escuadrón**: suma de datos reales por jugador de las repeticiones (*Cofres reales por jugador*). Aviso: una repetición solo registra lo que está a ~150 m de tu jugador.
+- **Estilo**: **Informe** kawaii como el resto de la interfaz; el avatar de **Inicio** ya no tiene fondo cuadrado de color.
+- **Desinstalación**: botón claro en **Ayuda** que borra el exe y te deja conservar los datos o borrarlos todos.
 
 Windows puede mostrar «Windows protegió tu PC» (exe sin firmar): *Más información → Ejecutar de todas formas*.

@@ -7,19 +7,26 @@ public static class AppInfo
 
     public static string VersionText => $"{Version.Major}.{Version.Minor}.{Math.Max(0, Version.Build)}";
 
-    public const string Repo = "LED-N/Fortnite-ChestCounter";
+    /// <summary>Visible name of this edition, used for the window, the messages and the executable.</summary>
+    public const string AppName = "OpenChestForToken By denisaurio";
+    public const string ExeName = AppName + ".exe";
+
+    public const string Repo = "denisaurio/Fortnite-ChestCounter-Onichan";
     public static string RepoUrl => "https://github.com/" + Repo;
     public static string IssuesUrl => RepoUrl + "/issues";
 
-    /// <summary>Path of ChestCounter.exe when running as the published exe (null under "dotnet ChestCounter.dll").</summary>
+    /// <summary>Path of the renamed exe when running as the published single file (null under "dotnet ChestCounter.dll").</summary>
     public static string? ExePath
     {
         get
         {
             var p = Environment.ProcessPath;
-            return p != null && Path.GetFileName(p).Equals("ChestCounter.exe", StringComparison.OrdinalIgnoreCase) ? p : null;
+            return p != null && Path.GetFileName(p).Equals(ExeName, StringComparison.OrdinalIgnoreCase) ? p : null;
         }
     }
+
+    /// <summary>Old name, only used to clean up after an update or an uninstall.</summary>
+    public const string LegacyExeName = "ChestCounter.exe";
 
     // Names of the per-user kernel objects that let the processes find each other.
     /// <summary>One instance per data folder (the normal folder, or a test folder given with --data).</summary>

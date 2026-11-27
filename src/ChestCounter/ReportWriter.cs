@@ -354,6 +354,24 @@ public static class ReportWriter
         .prize .pk{font-size:12px;color:var(--cmuted)}
         .prize.got{border:2px solid var(--team);padding:7px}
         .prize.got img{filter:none;opacity:1}
+        /* Kawaii / onichan edition: the report shares the pastel look of the graphical interface. */
+        :root{--bg:#fff0f6;--ink:#5a3b52;--ink2:#5a3b52;--muted:#9a718c;--title:#e75480;--card:#fffafd;--cink:#5a3b52;--cmuted:#a07792;--line:#f6c9dd;--track:#ffe4ef;--gold:#ff85b3;--team:#7f6bd6;--warn:#e75480;--warnbg:rgba(231,84,128,.10)}
+        @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff0f6;--ink:#5a3b52;--ink2:#5a3b52;--muted:#9a718c;--title:#e75480;--card:#fffafd;--line:#f6c9dd;--track:#ffe4ef}}
+        body{background:radial-gradient(circle at 10% 6%,#ffe3f1 0,transparent 26%),radial-gradient(circle at 90% 10%,#e6e0ff 0,transparent 24%),var(--bg);color:var(--ink)}
+        header,.tile,.card,.notice,.odds,.prize,.thour{border-radius:18px!important;border-color:#f8d2e4!important;box-shadow:0 8px 24px rgba(231,84,128,.12)}
+        header{border-bottom:2px solid #ffd0e3}
+        h1,h2,h3,.pirate{color:var(--title)!important}
+        .tile.hero{background:linear-gradient(160deg,#ff9ec4,#e75480)!important;color:#fff!important;border-color:#e75480!important}
+        .tile.hero .v,.tile.hero .k,.tile.hero .l{color:#fff!important}
+        .editbtn{border-color:#fff!important;color:#fff!important}
+        button,.pager button,.editbtn{border-radius:999px!important}
+        button.main,.pager button:hover{background:var(--title)!important;color:#fff!important;border-color:var(--title)!important}
+        .badge,.exper,.boost{border-radius:999px;background:#ffe4ef;color:#a5365f}
+        .bar i,.meter i{background:var(--title)!important}
+        .prize{border-radius:14px}
+        .prize.got{border-color:var(--title)}
+        .prize img{filter:none;opacity:1;border-radius:10px}
+        .sqplayers{margin-top:6px;font-weight:600;color:var(--title)}
         """;
 
     /// <summary>@font-face of the embedded headings font (empty if the resource is missing: the page falls back to Segoe UI).</summary>
@@ -402,9 +420,15 @@ public static class ReportWriter
         var totalChests = matches.Sum(m => m.ChestsOpened);
         // Shown as the total: counted chests + those added by hand. Averages and odds stay on the counted ones.
         var grandTotal = data.TotalChests;
-        // The squad total is shown only when asked, with the switch above the tiles (it is inaccurate: teammates far from
-        // the player are not in the replays).
+        // Squad total: the real chests of every teammate as recorded in the player's own replays (not an estimate, and
+        // not the player's total multiplied by four). Teammates farther than ~150 m are not visible to the replay.
         var teamChests = data.TeamChests;
+        var squadPlayers = matches.SelectMany(m => m.TeamChests)
+            .Where(p => !p.IsBot && !string.IsNullOrWhiteSpace(p.Name))
+            .GroupBy(p => p.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new { Name = g.Key, Chests = g.Sum(p => p.Chests + p.Destroyed) })
+            .OrderByDescending(g => g.Chests)
+            .ToList();
         var avg = matches.Count > 0 ? (double)totalChests / matches.Count : 0;
         var best = matches.Count > 0 ? matches.Max(m => m.ChestsOpened) : 0;
         var treasures = matches.Sum(m => m.TreasureFinds.Count);
@@ -415,7 +439,7 @@ public static class ReportWriter
         var every = treasures > 0 ? (int)Math.Round((double)totalChests / treasures) : 0;
 
         var sb = new StringBuilder();
-        var title = L.T("Compteur de coffres", "Chest Counter", "Contador de cofres");
+        var title = AppInfo.AppName;
         var updated = L.T(
             $"Mis à jour le {L.Shown(DateTime.UtcNow).ToString("dd/MM/yyyy", Fr)} à {L.Clock(L.Shown(DateTime.UtcNow), seconds: true)} · actualisation auto",
             $"Updated {L.Shown(DateTime.UtcNow).ToString("d MMM yyyy", Fr)} at {L.Clock(L.Shown(DateTime.UtcNow), seconds: true)} · auto refresh",
@@ -433,7 +457,9 @@ public static class ReportWriter
             {LoadingCard(progress)}{NoticeCards()}{ProfilesLine(profiles, player)}
             <section class="tiles{(teamChests > 0 ? " hassquad" : "")}">
               <div class="tile hero"><button type="button" class="editbtn" id="editchests" title="{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres"))}" aria-label="{H(L.T("Modifier mon nombre de coffres", "Edit my number of chests", "Modificar mi número de cofres"))}">{PencilIcon}</button><div class="k">{L.T("Coffres au total", "Chests in total", "Cofres en total")}</div><div class="v num">{grandTotal.ToString("N0", Fr)}</div><div class="l">{L.T($"ouverts ou détruits par toi · {session.ToString("N0", Fr)} depuis le lancement", $"opened or destroyed by you · {session.ToString("N0", Fr)} since the tool started", $"abiertos o destruidos por ti · {session.ToString("N0", Fr)} desde que se abrió")}{(data.ManualAdjust != 0 ? "<br>" + L.T($"dont {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} ajoutés à la main", $"{data.ManualAdjust.ToString("+#,0;-#,0", Fr)} of them added by hand", $"de ellos, {data.ManualAdjust.ToString("+#,0;-#,0", Fr)} añadidos a mano") : "")}</div></div>
-              {(teamChests > 0 ? Tile((grandTotal + teamChests).ToString("N0", Fr), L.T("total de l'équipe", "squad total", "total del equipo") + SquadInfo, L.T($"toi + {teamChests.ToString("N0", Fr)} par tes coéquipiers", $"you + {teamChests.ToString("N0", Fr)} by your teammates", $"tú + {teamChests.ToString("N0", Fr)} de tus compañeros")).Replace("<div class=\"tile\">", "<div class=\"tile squadtile\">") : "")}
+              {(teamChests > 0 ? Tile((grandTotal + teamChests).ToString("N0", Fr), L.T("cofres reales por jugador", "real chests per player", "cofres reales por jugador") + SquadInfo,
+                  L.T($"tú + {teamChests.ToString("N0", Fr)} de tus compañeros (reales)", $"you + {teamChests.ToString("N0", Fr)} from your teammates (real)", $"tú + {teamChests.ToString("N0", Fr)} de tus compañeros (reales)")
+                  + (squadPlayers.Count > 0 ? $"<div class=\"sqplayers\">{H(string.Join(" · ", squadPlayers.Select(p => $"{p.Name}: {p.Chests.ToString("N0", Fr)}")))}</div>" : "")).Replace("<div class=\"tile\">", "<div class=\"tile squadtile\">") : "")}
               {Tile(matches.Count.ToString("N0", Fr), L.T("parties analysées", "matches analyzed", "partidas analizadas"))}
               {Tile(avg.ToString("0.0", Fr), L.T("coffres par partie", "chests per match", "cofres por partida"))}
               {Tile(best.ToString("N0", Fr), L.T("record en une partie", "best match", "récord en una partida"))}
@@ -441,7 +467,7 @@ public static class ReportWriter
                   (every > 0 ? L.T($"1 tous les {every.ToString("N0", Fr)} coffres", $"1 every {every.ToString("N0", Fr)} chests", $"1 cada {every.ToString("N0", Fr)} cofres") : null)
                   + (teamTreasures > 0 ? (every > 0 ? "<br>" : "") + L.T($"+{teamTreasures} par l'équipe (estimation)", $"+{teamTreasures} by the team (estimate)", $"+{teamTreasures} del equipo (estimación)") : ""))}
             </section>
-            {(teamChests > 0 ? $"<div class=\"statsbar\">{Switch("showsquad", L.T("Afficher le total d'équipe", "Show the squad total", "Mostrar el total del equipo") + $" <span class=\"badge\">{L.T("imprécis", "inaccurate", "impreciso")}</span>")}</div>" : "")}
+            {(teamChests > 0 ? $"<div class=\"statsbar\">{Switch("showsquad", L.T("Afficher les cofres réels par joueur", "Show real chests per player", "Mostrar cofres reales por jugador") + $" <span class=\"badge\">{L.T("parcial", "partial", "parcial")}</span>")}</div>" : "")}
             """);
 
         // Last 30 days, one bar per day (the best day stands out).
@@ -1178,7 +1204,7 @@ public static class ReportWriter
             var text = L.T(
                 "Pourquoi ce nombre est bas ? Il vient de TES replays. Fortnite n'y enregistre que ce qui se passe à environ 150 m autour de toi : un coffre ouvert par un coéquipier plus loin n'y figure pas et ne peut pas être compté. Rien non plus après ton départ de la partie (élimination puis retour au salon). Plus vous lootez ensemble, plus le nombre est juste. Les coffres comptés, eux, le sont avec les mêmes règles que les tiens.",
                 "Why is this number low? It comes from YOUR replays. Fortnite only records what happens within about 150 m of you: a chest a teammate opens farther away is not in it and cannot be counted. Nothing either once you leave the match (eliminated, back to the lobby). The more you loot together, the closer it gets. The chests that are counted are counted with the same rules as yours.",
-                "¿Por qué este número es bajo? Viene de TUS repeticiones. Fortnite solo graba lo que pasa a unos 150 m a tu alrededor: un cofre que un compañero abre más lejos no está en ella y no se puede contar. Tampoco nada después de que salgas de la partida (eliminado, de vuelta al lobby). Cuanto más looteéis juntos, más exacto es. Los cofres contados se cuentan con las mismas reglas que los tuyos.");
+                "Cofres reales por jugador, contados desde TUS repeticiones (sin multiplicar por 4 ni estimar). Fortnite solo graba lo que pasa a unos 150 m a tu alrededor: un cofre que un compañero abre más lejos no está en ella y no se puede contar. Tampoco nada después de que salgas de la partida (eliminado, de vuelta al lobby). Cuanto más looteéis juntos, más exacto es. Los cofres contados se cuentan con las mismas reglas que los tuyos.");
             return $"""<span class="info" tabindex="0" role="note" aria-label="{H(text)}">i<span class="infotip">{H(text)}</span></span>""";
         }
     }

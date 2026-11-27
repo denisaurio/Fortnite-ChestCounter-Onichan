@@ -165,11 +165,20 @@ public sealed class GuiServer
                 {
                     // Embedded kawaii art: one small request per picture instead of megabytes in every state poll.
                     var name = Path.GetFileName(Uri.UnescapeDataString(path["/asset/".Length..])).ToLowerInvariant();
-                    var bytes = name == "logo.png" ? WaifuAssets.Logo
-                        : name.EndsWith(".png", StringComparison.Ordinal)
-                            ? WaifuAssets.Character(name[..^4])
-                            : null;
-                    if (bytes is not null) Write(stream, 200, "image/png", bytes);
+                    var bytes = path.StartsWith("/asset/reward/", StringComparison.Ordinal) && name.EndsWith(".png", StringComparison.Ordinal)
+                        ? WaifuAssets.Reward(name[..^4])
+                        : path.StartsWith("/asset/voice/", StringComparison.Ordinal) && name.EndsWith(".mp3", StringComparison.Ordinal)
+                        ? WaifuAssets.Voice(name[..^4])
+                        : name switch
+                        {
+                            "logo.png" => WaifuAssets.Logo,
+                            "fortnite-map.png" => WaifuAssets.FortniteMap,
+                            "map-pin.png" => WaifuAssets.MapPin,
+                            "map-pin-cutout.png" => WaifuAssets.MapPinCutout,
+                            _ when name.EndsWith(".png", StringComparison.Ordinal) => WaifuAssets.Character(name[..^4]),
+                            _ => null,
+                        };
+                    if (bytes is not null) Write(stream, 200, name.EndsWith(".mp3", StringComparison.Ordinal) ? "audio/mpeg" : "image/png", bytes);
                     else Write(stream, 404, "text/plain", "Not found"u8.ToArray());
                 }
                 else if (method == "GET" && path.StartsWith("/images/", StringComparison.Ordinal))

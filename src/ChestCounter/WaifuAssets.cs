@@ -21,5 +21,14 @@ public static class WaifuAssets
 
     public static byte[]? Character(string id) => Bytes($"ChestCounter.Assets.Characters.{id}.png");
 
+    /// <summary>Local reward art, matched by the prize id from content.json.</summary>
+    public static byte[]? Reward(string id) => Bytes($"ChestCounter.Assets.Rewards.{id}.png");
+
+    /// <summary>Short fish.audio clip for a companion, generated once and shipped inside the exe.</summary>
+    public static byte[]? Voice(string id) => Bytes($"ChestCounter.Assets.Voices.{id}.mp3");
+
     public static byte[]? Logo => Bytes("logo.png");
+    public static byte[]? FortniteMap => Bytes("fortnite-map.png");
+    public static byte[]? MapPin => Bytes("map-pin.png");
+    public static byte[]? MapPinCutout => Bytes("map-pin-cutout.png");
 }

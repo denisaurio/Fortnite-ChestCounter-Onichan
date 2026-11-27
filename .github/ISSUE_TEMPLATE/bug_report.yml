@@ -12,7 +12,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Chest Counter version / Version du compteur
+      label: OpenChestForToken By denisaurio version / Version de l'application
       description: Shown in the window title, e.g. 1.2.0. / Affichée dans le titre de la fenêtre, par ex. 1.2.0.
     validations:
       required: true

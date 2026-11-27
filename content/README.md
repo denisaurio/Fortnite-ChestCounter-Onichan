@@ -1,7 +1,7 @@
 # content.json
 
 The treasure hunt data that the counter cannot read from the replays: weeks and prizes, odds, Treasure Hours, and
-messages shown to every player. The counter (1.5.0 and later) downloads this file from the `main` branch at startup
+messages shown to every player. OpenChestForToken downloads this file from the `main` branch at startup
 and then every 2 hours, so a change reaches every player without a new version of the tool.
 
 A copy is built into the exe (used when GitHub cannot be reached), and the last downloaded copy is kept in

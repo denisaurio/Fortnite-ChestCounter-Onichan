@@ -212,16 +212,19 @@ public sealed class Config
     /// <summary>Minimum delay between two readings of the replay in progress (seconds, 10 minimum).</summary>
     public int LiveIntervalSeconds { get; set; } = 30;
 
-    /// <summary>Show the squad total (the player's chests + those of all teammates) on the overlay and the home screen.</summary>
-    public bool ShowSquadTotal { get; set; }
+    /// <summary>Show the squad total (the player's chests + the real chests of every teammate) on the overlay and home.</summary>
+    public bool ShowSquadTotal { get; set; } = true;
 
-    /// <summary>Show the squad total in the report too (tile and column of the latest matches). Off by default, like the overlay's.</summary>
-    public bool ShowSquadInReport { get; set; }
+    /// <summary>Show the squad total in the report too (tile and column of the latest matches).</summary>
+    public bool ShowSquadInReport { get; set; } = true;
 
     /// <summary>Show the treasures found by teammates in the report (estimate). Off by default.</summary>
     public bool ShowTeamTreasuresInReport { get; set; }
 
-    // ---- Custom edition: anime-style companions, schematic map and safe launching -------------------------
+    // ---- Custom edition: anime-style companions, real map and safe launching -----------------------------
+
+    /// <summary>Migration marker: v1.7 turned the squad totals on and replaced the schematic map with real POIs.</summary>
+    public int EditionVersion { get; set; }
 
     /// <summary>Companion shown in the window and the overlay: one of the WaifuThemes ids.</summary>
     public string WaifuStyle { get; set; } = "bocchi";
@@ -238,7 +241,7 @@ public sealed class Config
     /// <summary>Rewards marked as "I want them" in the map / collection tab.</summary>
     public List<string> WantedRewards { get; set; } = new();
 
-    /// <summary>Editable areas of the schematic map, with approximate chest and vault counts.</summary>
+    /// <summary>Editable pins of the real Fortnite map, with approximate chest and vault counts.</summary>
     public List<MapPoi> MapPois { get; set; } = new();
 
     /// <summary>Explicit confirmation given by the player before anything starts with Fortnite.</summary>

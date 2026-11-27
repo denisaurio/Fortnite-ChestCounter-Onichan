@@ -2,11 +2,11 @@ using System.Collections.Concurrent;
 
 namespace ChestCounter;
 
-/// <summary>Point of interest of the editable schematic map (not an official Fortnite map).</summary>
+/// <summary>Editable pin on the real Battle Royale map (positions are percent of the embedded map image).</summary>
 public sealed class MapPoi
 {
     public string Name { get; set; } = "";
-    /// <summary>Position on the schematic map, in percent (0-100).</summary>
+    /// <summary>Position on the real Fortnite map image, in percent (0-100).</summary>
     public double X { get; set; }
     public double Y { get; set; }
     /// <summary>Approximate number of chests in this area.</summary>
@@ -35,17 +35,30 @@ public static class DropPlanner
         _ => L.T("Cofres", "Chests", "Cofres"),
     };
 
-    /// <summary>Starting areas. Editable in the app: these are schematic names, not official POI data.</summary>
+    /// <summary>
+    /// Starting pins, calibrated from the Fortnite.GG Battle Royale POI coordinates onto the map image supplied with
+    /// the app. Every pin can be renamed, moved, deleted and saved by the player.
+    /// </summary>
     public static List<MapPoi> Defaults() => new()
     {
-        new MapPoi { Name = "Muelle", X = 18, Y = 62, Chests = 14, Vaults = 2, Risk = 3 },
-        new MapPoi { Name = "Mercado", X = 32, Y = 38, Chests = 22, Vaults = 3, Risk = 4 },
-        new MapPoi { Name = "Colinas", X = 26, Y = 20, Chests = 11, Vaults = 1, Risk = 2 },
-        new MapPoi { Name = "Torre", X = 50, Y = 30, Chests = 18, Vaults = 4, Risk = 5 },
-        new MapPoi { Name = "Bosque", X = 60, Y = 67, Chests = 12, Vaults = 1, Risk = 2 },
-        new MapPoi { Name = "Fábrica", X = 76, Y = 45, Chests = 20, Vaults = 3, Risk = 4 },
-        new MapPoi { Name = "Cueva", X = 84, Y = 74, Chests = 9, Vaults = 2, Risk = 1 },
-        new MapPoi { Name = "Pueblo", X = 44, Y = 80, Chests = 16, Vaults = 2, Risk = 3 },
+        new MapPoi { Name = "Friendship Villa", X = 36.2, Y = 15.6, Chests = 16, Vaults = 2, Risk = 3 },
+        new MapPoi { Name = "Buggy's Beachhead", X = 50.3, Y = 26.3, Chests = 14, Vaults = 1, Risk = 2 },
+        new MapPoi { Name = "The Chest", X = 32.6, Y = 28.3, Chests = 20, Vaults = 3, Risk = 4 },
+        new MapPoi { Name = "Lil' Uzi's Stronghold", X = 67.5, Y = 23.5, Chests = 22, Vaults = 3, Risk = 5 },
+        new MapPoi { Name = "The Tiger's Eye", X = 77.0, Y = 37.4, Chests = 18, Vaults = 2, Risk = 4 },
+        new MapPoi { Name = "Lantern Landing", X = 41.6, Y = 42.3, Chests = 13, Vaults = 1, Risk = 2 },
+        new MapPoi { Name = "Arlong Park", X = 24.2, Y = 48.3, Chests = 15, Vaults = 2, Risk = 3 },
+        new MapPoi { Name = "Cursed Cavern", X = 60.3, Y = 50.3, Chests = 12, Vaults = 2, Risk = 3 },
+        new MapPoi { Name = "The Salty Skull", X = 61.8, Y = 56.4, Chests = 17, Vaults = 2, Risk = 4 },
+        new MapPoi { Name = "The $.$. Rocky", X = 75.6, Y = 55.8, Chests = 21, Vaults = 3, Risk = 5 },
+        new MapPoi { Name = "Giant's Battlefield", X = 45.1, Y = 57.9, Chests = 19, Vaults = 2, Risk = 4 },
+        new MapPoi { Name = "Loguetown", X = 47.5, Y = 69.2, Chests = 16, Vaults = 2, Risk = 3 },
+        new MapPoi { Name = "Windmill Village", X = 32.1, Y = 73.6, Chests = 14, Vaults = 1, Risk = 2 },
+        new MapPoi { Name = "Busy Bay", X = 73.7, Y = 77.2, Chests = 18, Vaults = 2, Risk = 4 },
+        new MapPoi { Name = "Baratie", X = 75.2, Y = 76.8, Chests = 15, Vaults = 1, Risk = 3 },
+        new MapPoi { Name = "Henry", X = 61.6, Y = 78.7, Chests = 13, Vaults = 1, Risk = 2 },
+        new MapPoi { Name = "Nami's Tangerine Grove", X = 29.2, Y = 83.6, Chests = 12, Vaults = 1, Risk = 2 },
+        new MapPoi { Name = "Plunder Port", X = 58.1, Y = 87.2, Chests = 20, Vaults = 3, Risk = 4 },
     };
 
     private static double Score(MapPoi p, string mood) => mood switch
@@ -82,8 +95,8 @@ public static class DropPlanner
 }
 
 /// <summary>
-/// Anime-style companions requested for this edition. The pictures are the ones supplied with the project;
-/// the lines are original and the voices are generated locally with Windows TTS (no original voice clips).
+/// Anime-style companions of this kawaii edition. The square cut-outs are supplied with the app; the lines are
+/// original. Voices use Windows TTS by default and can be replaced with user-generated Fish Audio clips.
 /// </summary>
 public static class WaifuThemes
 {
@@ -110,9 +123,9 @@ public static class WaifuThemes
             "ryo" => L.T($"Registro actualizado: {n} cofres más. Bien hecho.",
                 $"Log updated: {n} more chests. Nice work.",
                 $"Registro actualizado: {n} cofres más. Bien hecho."),
-            "nijika" => L.T($"¡Radio Chest Counter! ¡{n} cofres! ¡Vamos a por más!",
-                $"Chest Counter radio! {n} chests! Let's keep going!",
-                $"¡Radio Chest Counter! ¡{n} cofres! ¡Vamos a por más!"),
+            "nijika" => L.T($"¡Radio OpenChest! ¡{n} cofres! ¡Vamos a por más!",
+                $"OpenChest radio! {n} chests! Let's keep going!",
+                $"¡Radio OpenChest! ¡{n} cofres! ¡Vamos a por más!"),
             "teto" => L.T($"Teto-chan dice: {n} cofres. ¡Vamos a por el dorado!",
                 $"Teto-chan says: {n} chests. Let's get the golden one!",
                 $"Teto-chan dice: {n} cofres. ¡Vamos a por el dorado!"),
@@ -139,6 +152,17 @@ public static class WaifuThemes
         "kita" => new Voice("1.15", 1.12, 0.95),  // cheerful, mid-high
         "kanon" => new Voice("0.95", 1.0, 0.9),   // gentle, low-mid
         _ => new Voice("1.25", 1.05, 0.85),       // shy, soft
+    };
+
+    /// <summary>Prompt used when the player creates this companion's voice in fish.audio (Voice Design).</summary>
+    public static string FishDescription(string? id) => id switch
+    {
+        "ryo" => "Calm, collected Japanese girl, low warm voice, steady rhythm, slightly reserved.",
+        "nijika" => "Cheerful Japanese girl drummer, bright energetic voice, fast rhythm, confident and friendly.",
+        "teto" => "Bright virtual singer, high playful voice, quick rhythm, mischievous and cute.",
+        "kita" => "Cheerful Japanese girl guitarist, lively mid-high voice, expressive and enthusiastic.",
+        "kanon" => "Gentle Japanese girl, soft low-mid voice, slow calm rhythm, polite and shy.",
+        _ => "Very shy Japanese girl, soft trembling high voice, quiet and timid, gentle stutter.",
     };
 }
 
