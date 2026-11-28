@@ -1,4 +1,4 @@
-**English** · Download **`OpenChestForToken By denisaurio.exe`** from the [latest release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) and run it. One single-file executable, no extra asset files, nothing to install. This custom edition has its updater disabled, so get new versions from GitHub yourself.
+**English** · Download **`OpenChestForToken By denisaurio.exe`** from the [latest release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) and run it. One single-file executable, no extra asset files, nothing to install. This custom edition has its updater disabled, so get new versions from GitHub yourself. GitHub turns spaces in release filenames into dots; if you need the exact filename on disk, use the ZIP asset (`OpenChestForToken-v1.7.0.zip`).
 
 > **Turn on replays in Fortnite first**: *Settings → Game → Replays → Record Replays: On*. The app only reads these replay files (read-only): no game modification, no memory access. Open with Fortnite stays off until you explicitly confirm it.
 
@@ -34,7 +34,7 @@ Windows peut afficher « Windows a protégé votre ordinateur » (exe non signé
 
 ---
 
-**Español** · Descarga **`OpenChestForToken By denisaurio.exe`** desde la [última release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) y ejecútalo. Un único ejecutable, sin archivos extra, sin instalación. El actualizador está desactivado en esta edición: consigue las versiones nuevas en GitHub.
+**Español** · Descarga **`OpenChestForToken By denisaurio.exe`** desde la [última release](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) y ejecútalo. Un único ejecutable, sin archivos extra, sin instalación. El actualizador está desactivado en esta edición: consigue las versiones nuevas en GitHub. GitHub cambia los espacios del nombre del asset por puntos; si quieres el nombre exacto en disco, descarga el ZIP (`OpenChestForToken-v1.7.0.zip`).
 
 > **Activa primero las repeticiones en Fortnite**: *Ajustes → Juego → Repeticiones → Grabar repeticiones: Activado*. La app solo lee esos archivos en solo lectura: sin modificar el juego ni acceder a su memoria. Abrir con Fortnite sigue desactivado hasta que lo confirmes explícitamente.
 
