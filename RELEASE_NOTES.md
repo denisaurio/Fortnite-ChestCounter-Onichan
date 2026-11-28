@@ -22,7 +22,7 @@ Windows may show *"Windows protected your PC"* (unsigned exe): *More info → Ru
 
 **Nouveautés de la 1.7.0**
 - **Vraie carte** : l'onglet **Mapa** affiche la vraie carte Battle Royale de Fortnite. Les épingles issues des POI de **Fortnite.GG** se déplacent par glisser-déposer, se renomment, s'ajoutent, se suppriment et s'enregistrent dans le profil ; l'assistant de chute et la route restent.
-- **Compagnes** : Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo et Kanon Shibuya ont de nouveaux portraits carrés découpés et des paramètres de voix distincts (hauteur, vitesse, volume). Les voix intégrées utilisent la synthèse vocale Windows ; tu peux ajouter des voix **Fish Audio** avec **ta propre clé d'API** (aucune n'est pré-générée).
+- **Compagnes** : Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo et Kanon Shibuya ont de nouveaux portraits carrés découpés, des paramètres de voix distincts (hauteur, vitesse, volume) et **un clip fish.audio intégré chacune** (clones synthétiques et voix publiques). Aucune clé d'API requise ; la synthèse Windows sert de repli.
 - **Récompenses** : cartes avec images locales associées par titre/identifiant, semaines 1 à 4 et **marqueurs pour la semaine 5**, avec cases « j'ai / je veux » enregistrées dans le profil.
 - **Tutoriel** : parcours complet avec suivant/précédent, points, lecture auto, arrêt, pause et état « terminé ».
 - **Bouton `Calcular`** : flux corrigé et affichage en entiers (400, pas 400.00).
