@@ -1,4 +1,4 @@
-> 🌸 **OpenChestForToken — Edición Onichan v1.7.0** — mapa real de Battle Royale con chinchetas editables, seis compañeras kawaii, recompensas con imágenes, tutorial completo y overlay con tema.
+> 🌸 **OpenChestForToken — Edición Onichan v1.7.1** — mapa real de Battle Royale con chinchetas editables, seis compañeras kawaii, recompensas con imágenes, tutorial completo y overlay con tema.
 > [**Descargar el .exe**](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) · [Novedades](README.onichan.md) · [Notas de la versión](RELEASE_NOTES.md)
 > Basado en [LED-N/Fortnite-ChestCounter](https://github.com/LED-N/Fortnite-ChestCounter) v1.5.1 (MIT), adaptado por el fork [denisaurio/Fortnite-ChestCounter-Onichan](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan).
 
@@ -76,6 +76,8 @@ La pestaña **Mapa** usa una **imagen real del mapa de Fortnite Battle Royale**.
 - **Arrastrar** una chincheta para recolocarla.
 - **Renombrarla**, **añadir** chinchetas nuevas y **borrar** las que ya no quieras.
 - **Guardar** el mapa en tu perfil: tus cambios se conservan entre sesiones.
+- **Hacer clic en el mapa** para desplegarlo a pantalla completa: usa la rueda del ratón o los botones **+ / −** para acercar y alejar, arrastra la vista para moverte y **Ver mapa completo** para volver a encuadrarlo.
+- **Descargar mapa con mis pines** para guardar un PNG del mapa real con todas tus chinchetas (y la ruta sugerida) dibujadas encima. Incluye también los pines que aún no hayas guardado.
 
 El asistente de caída («¿Con qué espíritu caes?») sigue disponible y dibuja una **ruta sugerida** desde la zona elegida. Las chinchetas y la ruta son planificación; el recuento de cofres procede siempre de las repeticiones.
 
@@ -83,7 +85,7 @@ El asistente de caída («¿Con qué espíritu caes?») sigue disponible y dibuj
 
 Seis compañeras onichan: **Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya**. Cada una tiene **arte recortado en formato cuadrado** y **parámetros de voz propios** (tono, velocidad y volumen). Elige una en **Compañeras** y prueba su reacción al abrir cofres.
 
-- **Voces Fish Audio incluidas**: cada compañera tiene un **clip MP3 propio generado con fish.audio** y empaquetado dentro del ejecutable; funciona sin clave de API ni conexión. Bocchi, Ryo y Nijika usan clones creados desde muestras sintéticas; Kasane Teto, Kita y Kanon usan voces públicas de la biblioteca de Fish Audio. **No se incluyen grabaciones de las actrices originales**.
+- **Voces Fish Audio incluidas**: cada compañera tiene un **clip MP3 propio generado con fish.audio** y empaquetado dentro del ejecutable; funciona sin clave de API ni conexión. Bocchi, Ryo y Nijika usan clones propios (los clips de **Ryo Yamada** y **Nijika** se regeneraron desde sus modelos de fish.audio); Kasane Teto, Kita y Kanon usan voces públicas de la biblioteca de Fish Audio. **No se incluyen grabaciones de las actrices originales**.
 - **Respaldo**: si el navegador no puede reproducir el clip, se usa la síntesis de voz de Windows con el tono, la velocidad y el volumen de cada personaje. No necesitas configurar nada.
 
 ## Recompensas
@@ -139,7 +141,7 @@ Si hay repeticiones de varias cuentas, cada una tiene su perfil con estadística
 Solo las cifras, contorneadas como las del juego y sin fondo: colócalo bajo el minimapa.
 
 - **En grande**: total de cofres, con punto rojo si hay partida en curso.
-- **Última**, **Sesión** y **★** tesoros. La compañera puede aparecer junto a los contadores.
+- **Última**, **Sesión** y **★** tesoros. La compañera puede aparecer junto a los contadores con **su imagen real recortada** (Bocchi, Ryo, Nijika, Kasane Teto, Kita o Kanon), también en el overlay de OBS; ya no se dibuja un muñeco genérico.
 
 | Atajo | Qué hace |
 |---|---|

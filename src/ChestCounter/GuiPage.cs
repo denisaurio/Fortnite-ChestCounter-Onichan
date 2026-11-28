@@ -174,6 +174,11 @@ public static class GuiPage
         ["mapDelete"] = L.T("Borrar", "Delete", "Borrar"),
         ["mapSave"] = L.T("Guardar mapa", "Save map", "Guardar mapa"),
         ["mapSaved"] = L.T("Mapa guardado", "Map saved", "Mapa guardado"),
+        ["mapOpen"] = L.T("Ver mapa completo", "Ver mapa completo", "Ver mapa completo"),
+        ["mapDownload"] = L.T("Descargar mapa con mis pines", "Descargar mapa con mis pines", "Descargar mapa con mis pines"),
+        ["mapZoomIn"] = L.T("Acercar", "Acercar", "Acercar"),
+        ["mapZoomOut"] = L.T("Alejar", "Alejar", "Alejar"),
+        ["mapReset"] = L.T("Ver mapa completo", "Ver mapa completo", "Ver mapa completo"),
         ["mood"] = L.T("¿Con qué espíritu caes?", "What mood are you dropping with?", "¿Con qué espíritu caes?"),
         ["moodHelp"] = L.T("El asistente elige la zona según tu ánimo y dibuja una ruta corta.",
             "The assistant picks an area for your mood and draws a short route.",
@@ -193,13 +198,14 @@ public static class GuiPage
             "Six kawaii companions: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo and Kanon Shibuya, with square cut-out art and a different voice each.",
             "Seis compañeras onichan: Bocchi, Ryo, Nijika, Kasane Teto, Kita Ikuyo y Kanon Shibuya, con arte cuadrado recortado y una voz distinta cada una."),
         ["voice"] = L.T("Voz al abrir cofres", "Voice on chest opening", "Voz al abrir cofres"),
-        ["voiceHelp"] = L.T("Cada compañera tiene su tono, ritmo y volumen. Por defecto se usa la síntesis de voz de Windows; puedes crear voces propias en fish.audio con tu clave API y añadirlas como archivos de audio en tu perfil.",
-            "Each companion has its own pitch, rhythm and volume. Windows speech synthesis is used by default; you can create your own voices at fish.audio with your API key and add them as audio files in your profile.",
-            "Cada compañera tiene su tono, ritmo y volumen. Por defecto se usa la síntesis de voz de Windows; puedes crear voces propias en fish.audio con tu clave API y añadirlas como archivos de audio en tu perfil."),
+        ["voiceHelp"] = L.T("Cada compañera tiene su propio clip MP3 generado con fish.audio e incluido en el ejecutable: Bocchi, Ryo y Nijika usan clones propios; Kasane Teto, Kita y Kanon, voces públicas de la biblioteca. No hace falta clave de API ni conexión. Si el navegador no puede reproducirlo, se usa la síntesis de voz de Windows con el tono, ritmo y volumen del personaje.",
+            "Cada compañera tiene su propio clip MP3 generado con fish.audio e incluido en el ejecutable: Bocchi, Ryo y Nijika usan clones propios; Kasane Teto, Kita y Kanon, voces públicas de la biblioteca. No hace falta clave de API ni conexión. Si el navegador no puede reproducirlo, se usa la síntesis de voz de Windows con el tono, ritmo y volumen del personaje.",
+            "Cada compañera tiene su propio clip MP3 generado con fish.audio e incluido en el ejecutable: Bocchi, Ryo y Nijika usan clones propios; Kasane Teto, Kita y Kanon, voces públicas de la biblioteca. No hace falta clave de API ni conexión. Si el navegador no puede reproducirlo, se usa la síntesis de voz de Windows con el tono, ritmo y volumen del personaje."),
+        ["voiceReady"] = L.T("Voz incluida ♪", "Voz incluida ♪", "Voz incluida ♪"),
         ["overlayChar"] = L.T("Compañera en el overlay", "Companion on the overlay", "Compañera en el overlay"),
-        ["overlayCharHelp"] = L.T("Dibuja a la compañera junto a los contadores, en pantalla y en OBS.",
-            "Draws the companion next to the counters, on screen and in OBS.",
-            "Dibuja a la compañera junto a los contadores, en pantalla y en OBS."),
+        ["overlayCharHelp"] = L.T("Muestra la imagen recortada de la compañera junto a los contadores, en pantalla y en OBS.",
+            "Muestra la imagen recortada de la compañera junto a los contadores, en pantalla y en OBS.",
+            "Muestra la imagen recortada de la compañera junto a los contadores, en pantalla y en OBS."),
         ["cheerTest"] = L.T("Probar animación y voz", "Test animation and voice", "Probar animación y voz"),
 
         ["tutTitle"] = L.T("Tutorial animado", "Animated tutorial", "Tutorial animado"),
@@ -298,6 +304,16 @@ public static class GuiPage
         .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
         .dhead h2{margin:0;color:#7a4a1e}
         .dclose{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--cink);font-size:22px;line-height:1;cursor:pointer}
+        dialog#mapLightbox{width:100vw;max-width:100vw;height:100vh;max-height:100vh;margin:0;padding:0;border:0;border-radius:0;background:#0f1b24;color:#efe2c4;overflow:hidden}
+        dialog#mapLightbox::backdrop{background:rgba(5,10,14,.92)}
+        #mapLightbox .lbbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:rgba(5,10,14,.85);color:#efe2c4}
+        #mapLightbox .lbbar b{font-size:18px;color:#f0c057;margin-right:auto}
+        #mapLightbox .lbbar .b{background:#f2e6c9;color:#2a1c0f;border-color:#c9a24f}
+        #mapLightbox .lbbar .b.main{background:#c9a24f;color:#2a1c0f}
+        #mapLightbox .lbhint{position:absolute;left:14px;bottom:12px;z-index:3;padding:4px 10px;border-radius:8px;background:rgba(5,10,14,.78);font-size:12px;color:#efe2c4}
+        #mapLightbox .lbstage{position:absolute;inset:56px 0 0;display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:grab}
+        #mapLightbox .lbstage.drag{cursor:grabbing}
+        #mapLightbox canvas{max-width:none;max-height:none;transform-origin:center center;user-select:none;box-shadow:0 10px 40px rgba(0,0,0,.6)}
         .tile.hero .v{font-size:54px;color:#ffd36a}.tile.hero .l{color:#fbecc4}
         .card{background:var(--card);color:var(--cink);border:1px solid var(--line);border-radius:8px;padding:16px}
         .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -357,7 +373,7 @@ public static class GuiPage
         .quickgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--cmuted);font-weight:600}
         .quickgrid input{min-width:0}
         .quickline{margin-top:10px;font-weight:700;color:var(--cink)}
-        .maparea{position:relative;width:100%;aspect-ratio:1550/909;border:1px solid var(--line);border-radius:12px;overflow:hidden;background-color:#1b2b38;background-image:url('/asset/fortnite-map.png?t=__TOKEN__');background-size:contain;background-position:center;background-repeat:no-repeat;touch-action:none}
+        .maparea{position:relative;width:100%;aspect-ratio:1550/909;border:1px solid var(--line);border-radius:12px;overflow:hidden;background-color:#1b2b38;background-image:url('/asset/fortnite-map.png?t=__TOKEN__');background-size:contain;background-position:center;background-repeat:no-repeat;touch-action:none;cursor:zoom-in}
         .maparea .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
         .poi{position:absolute;transform:translate(-50%,-100%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border:0;background:none;color:#3a2430;font:700 11px "Segoe UI",system-ui,sans-serif;cursor:grab;white-space:nowrap;touch-action:none}
         .poi img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
@@ -381,6 +397,7 @@ public static class GuiPage
         .charcard{text-align:center;border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fffaf0;color:var(--cink)}
         .charcard.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,79,.25)}
         .charcard .wavatar{margin:0 auto 8px}
+        .charcard .vtag{display:block;margin-top:4px;font-size:11px;font-weight:700;color:#a5365f}
         .rewardlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
         .reward{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fffaf0;color:var(--cink)}
         .reward img.rimg{width:48px;height:48px;flex:none;object-fit:contain;border-radius:10px;background:#fff0f6;border:1px solid #f8d2e4}
@@ -464,9 +481,10 @@ public static class GuiPage
           <button type="button" id="wclose" class="x"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M.5.5l9 9M9.5.5l-9 9" stroke="currentColor" stroke-width="1.2"/></svg></button>
         </div></div><div id="scroll"><main><div id="app"><p class="note">…</p></div><section id="activityPane" class="hidden"><h2 class="pirate"></h2><div class="card log"></div></section><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><div id="foot"></div></main></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="pirate" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
+        <dialog id="mapLightbox" aria-labelledby="lbT"><div class="lbbar"><b class="pirate" id="lbT"></b><button type="button" class="b" id="lbIn" title="+">+</button><button type="button" class="b" id="lbOut" title="−">−</button><button type="button" class="b" id="lbReset"></button><button type="button" class="b main" id="lbDl"></button><button type="button" class="b" id="lbX" title="×">×</button></div><div class="lbstage" id="lbStage"><canvas id="lbCanvas" width="1550" height="909"></canvas></div><div class="lbhint" id="lbHint"></div></dialog>
         <script>
         const TOKEN='__TOKEN__';const TABS=['home','report','map','waifu','tutorial','overlay','settings','help'];
-        let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{return localStorage.getItem('cc-gui-tab')||'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false,mapDraft=null,mapSavedAt=0,selectedPoi=-1,quick=null,quickDoneAt=0,tutStep=0,tutTimer=null,tutPlaying=false,tutPaused=false,tutDone=false,dragPoi=null,lastPulse=null;
+        let S=null,tab=(()=>{const h=location.hash.slice(1);if(TABS.includes(h))return h;try{return localStorage.getItem('cc-gui-tab')||'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false,mapDraft=null,mapSavedAt=0,selectedPoi=-1,quick=null,quickDoneAt=0,tutStep=0,tutTimer=null,tutPlaying=false,tutPaused=false,tutDone=false,dragPoi=null,mapDragEndAt=0,mapZoomLevel=1,mapPanX=0,mapPanY=0,mapViewDrag=null,lastPulse=null;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
         const host=window.chrome&&window.chrome.webview;let maximized=false;
@@ -739,7 +757,7 @@ public static class GuiPage
             <span class="rn">${esc(r.Name)}</span></div>`).join('')}</div>`:`<p class="note">${esc(T.rewardNone)}</p>`;
           return `<section><h2 class="pirate">${esc(T.mapTitle)}</h2><p class="note" style="color:var(--cmuted);margin-top:0">${esc(T.mapHelp)}</p>
             <div class="card"><b>${esc(fmt(T.mapTotals,totals.chests,totals.vaults))}</b> · ${esc(T.mapDrag)}</div>
-            <div class="mapgrid" style="margin-top:12px"><div class="maparea" id="maparea">
+            <div class="mapgrid" style="margin-top:12px"><div class="maparea" id="maparea" title="${esc(T.mapOpen)}" onclick="if(!event.target.closest('.poi')&&Date.now()-(mapDragEndAt||0)>250)openMapLightbox()">
               <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${marks}
             </div><div>
               <div class="card">${row(esc(T.mood),esc(T.moodHelp),sel('dropMood',m.mood,m.moods.map(x=>[x[0],x[1]])))}
@@ -756,6 +774,7 @@ public static class GuiPage
         document.addEventListener('pointerdown',e=>{
           const b=e.target&&e.target.closest&&e.target.closest('.poi[data-poi]');
           if(!b||!S)return;
+          mapDragEndAt=0;
           dragPoi={i:Number(b.dataset.poi),area:$('#maparea'),el:b};
           selectedPoi=dragPoi.i;
           e.preventDefault();
@@ -774,7 +793,7 @@ public static class GuiPage
           const row=$('#poi'+dragPoi.i);
           if(row){const xi=row.querySelector('[data-f="x"]'),yi=row.querySelector('[data-f="y"]');if(xi)xi.value=p.x;if(yi)yi.value=p.y}
         });
-        ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{dragPoi=null}));
+        ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{if(dragPoi)mapDragEndAt=Date.now();dragPoi=null}));
         function addPoi(){const list=mapPois();list.push({name:'Zona '+(list.length+1),x:50,y:50,chests:8,vaults:1,risk:3});mapDraft=list;selectedPoi=list.length-1;render(true)}
         function deletePoi(i){const list=mapPois();list.splice(i,1);mapDraft=list;selectedPoi=-1;render(true)}
         async function saveMap(){
@@ -786,12 +805,72 @@ public static class GuiPage
           if(!list.length)return;
           await api('mapPois',list);mapDraft=null;selectedPoi=-1;mapSavedAt=Date.now();render(true);setTimeout(()=>render(true),3000);
         }
+        // ---- Mapa a pantalla completa: zoom, arrastre de vista y descarga PNG con los pines -----------------
+        function mapApplyView(){const c=$('#lbCanvas');if(c)c.style.transform='translate('+mapPanX+'px,'+mapPanY+'px) scale('+mapZoomLevel+')'}
+        function mapZoom(f){mapZoomLevel=clamp(mapZoomLevel*f,0.1,8);mapApplyView()}
+        function mapResetView(){const st=$('#lbStage');mapPanX=0;mapPanY=0;mapZoomLevel=1;if(st&&st.clientWidth&&st.clientHeight)mapZoomLevel=clamp(Math.min(st.clientWidth/1550,st.clientHeight/909),0.1,8);mapApplyView()}
+        function loadMapImage(src){return new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=src})}
+        async function drawMapCanvas(){
+          const c=$('#lbCanvas');if(!c||!S)return;
+          const W=1550,H=909,m=S.map||{},ctx=c.getContext('2d');
+          c.width=W;c.height=H;
+          try{
+            const [mi,pi]=await Promise.all([
+              loadMapImage('/asset/'+(m.image||'fortnite-map.png')+'?t='+TOKEN),
+              loadMapImage('/asset/'+(m.pin||'map-pin-cutout.png')+'?t='+TOKEN)]);
+            ctx.drawImage(mi,0,0,W,H);
+            const drop=m.drop||null,best=drop&&drop.best?normPoi(drop.best):null,route=(drop&&drop.route||[]).map(normPoi);
+            const stops=[best].concat(route).filter(Boolean);
+            if(stops.length>1){ctx.strokeStyle='#ffd36a';ctx.lineWidth=4;ctx.setLineDash([12,9]);ctx.beginPath();stops.forEach((p,i)=>{const x=p.x/100*W,y=p.y/100*H;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.setLineDash([])}
+            const accent=themeOf(S.waifu.style).accent;
+            mapPois().forEach(p=>{
+              const x=p.x/100*W,y=p.y/100*H,s=52;
+              ctx.drawImage(pi,x-s/2,y-s,s,s);
+              ctx.font='700 21px "Segoe UI",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+              const w=ctx.measureText(p.name).width+22;
+              ctx.fillStyle='#fffaf0';ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();
+              if(ctx.roundRect)ctx.roundRect(x-w/2,y+8,w,30,15);else ctx.rect(x-w/2,y+8,w,30);
+              ctx.fill();ctx.stroke();ctx.fillStyle='#2a1c0f';ctx.fillText(p.name,x,y+23);
+            });
+          }catch(e){ctx.fillStyle='#1b2b38';ctx.fillRect(0,0,W,H)}
+        }
+        function openMapLightbox(){
+          if(!S)return;const d=$('#mapLightbox');if(!d)return;
+          const T=S.txt;
+          $('#lbT').textContent=T.mapTitle;$('#lbHint').textContent=T.mapOpen;
+          $('#lbIn').textContent=T.mapZoomIn;$('#lbOut').textContent=T.mapZoomOut;
+          $('#lbReset').textContent=T.mapReset;$('#lbDl').textContent=T.mapDownload;$('#lbX').textContent=T.close;
+          if(!d.open)d.showModal();
+          mapResetView();drawMapCanvas();
+        }
+        function mapDownload(){
+          const c=$('#lbCanvas');if(!c)return;
+          const name='OpenChestForToken-mapa-pines.png';
+          const save=u=>{const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+          if(c.toBlob)c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b);save(u);setTimeout(()=>URL.revokeObjectURL(u),30000)},'image/png');
+          else save(c.toDataURL('image/png'));
+        }
+        (function initMapLightbox(){
+          const dlg=$('#mapLightbox'),stage=$('#lbStage');if(!dlg||!stage)return;
+          $('#lbIn').addEventListener('click',()=>mapZoom(1.25));
+          $('#lbOut').addEventListener('click',()=>mapZoom(0.8));
+          $('#lbReset').addEventListener('click',mapResetView);
+          $('#lbDl').addEventListener('click',mapDownload);
+          $('#lbX').addEventListener('click',()=>dlg.close());
+          dlg.addEventListener('close',mapResetView);
+          dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+          stage.addEventListener('wheel',e=>{if(!dlg.open)return;e.preventDefault();mapZoom(Math.exp(-e.deltaY*0.0015))},{passive:false});
+          stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;mapViewDrag={x:e.clientX,y:e.clientY,px:mapPanX,py:mapPanY};stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(err){}});
+          stage.addEventListener('pointermove',e=>{if(!mapViewDrag)return;mapPanX=mapViewDrag.px+e.clientX-mapViewDrag.x;mapPanY=mapViewDrag.py+e.clientY-mapViewDrag.y;mapApplyView()});
+          ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,()=>{mapViewDrag=null;stage.classList.remove('drag')}));
+          window.addEventListener('resize',()=>{if(dlg.open)mapResetView()});
+        })();
         async function toggleReward(id){await api('wantedReward',id)}
         async function toggleObtained(id,on){await api('obtained',{id,on})}
 
         // ---- Original-inspired companions with system speech ---------------------------------------------
         function waifuView(T){
-          const cards=(S.waifu.themes||[]).map(t=>{const th=themeOf(t[0]);return `<div class="charcard ${th.id===S.waifu.style?'on':''}" onclick="chooseWaifu('${esc(th.id)}')">${avatarSvg(th)}<b>${esc(th.name)}</b></div>`}).join('');
+          const cards=(S.waifu.themes||[]).map(t=>{const th=themeOf(t[0]);return `<div class="charcard ${th.id===S.waifu.style?'on':''}" onclick="chooseWaifu('${esc(th.id)}')">${avatarSvg(th)}<b>${esc(th.name)}</b><span class="vtag">${esc(T.voiceReady)}</span></div>`}).join('');
           return `<section><h2 class="pirate">${esc(T.charTitle)}</h2><p class="note" style="color:var(--cmuted);margin-top:0">${esc(T.charHelp)}</p><div class="chargrid">${cards}</div></section>
           <section style="margin-top:20px"><h2 class="pirate">${esc(T.voice)}</h2><div class="card">
             ${row(esc(T.voice),esc(T.voiceHelp),sw('wv',S.waifu.voice,'waifuVoice'))}

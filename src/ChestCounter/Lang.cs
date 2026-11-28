@@ -13,16 +13,16 @@ public static class L
     public static readonly string[] Codes = { "fr", "en", "es" };
 
     /// <summary>"fr", "en" or "es".</summary>
-    public static string Code { get; private set; } = "fr";
+    public static string Code { get; private set; } = "es";
 
     public static bool En => Code == "en";
     public static bool Es => Code == "es";
 
-    public static CultureInfo Culture { get; private set; } = CultureInfo.GetCultureInfo("fr-FR");
+    public static CultureInfo Culture { get; private set; } = CultureInfo.GetCultureInfo("es-ES");
 
     public static void Set(string? code)
     {
-        Code = Normalize(code) ?? "fr";
+        Code = Normalize(code) ?? "es";
         Culture = CultureInfo.GetCultureInfo(T("fr-FR", "en-GB", "es-ES"));
     }
 
@@ -38,8 +38,8 @@ public static class L
     /// <summary>Name of a language in that language (menus).</summary>
     public static string NativeName(string code) => code switch { "en" => "English", "es" => "Español", _ => "Français" };
 
-    /// <summary>Language of Windows when it is one of ours, English otherwise.</summary>
-    public static string SystemDefault => Normalize(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? "en";
+    /// <summary>Language of Windows when it is one of ours, Spanish otherwise.</summary>
+    public static string SystemDefault => Normalize(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? "es";
 
     public static string T(string fr, string en, string es) => Code switch { "en" => en, "es" => es, _ => fr };
 

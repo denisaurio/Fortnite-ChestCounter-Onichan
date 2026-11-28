@@ -1,24 +1,24 @@
 # content.json
 
-The treasure hunt data that the counter cannot read from the replays: weeks and prizes, odds, Treasure Hours, and
-messages shown to every player. OpenChestForToken downloads this file from the `main` branch at startup
-and then every 2 hours, so a change reaches every player without a new version of the tool.
+Datos de la búsqueda del tesoro que el contador no puede leer de las repeticiones: semanas y premios, probabilidades,
+horas del tesoro y mensajes que se muestran a todos los jugadores. OpenChestForToken descarga este archivo de la rama
+`main` al iniciar y después cada 2 horas, para que un cambio llegue a todos los jugadores sin publicar una versión nueva.
 
-A copy is built into the exe (used when GitHub cannot be reached), and the last downloaded copy is kept in
+Una copia está incluida en el ejecutable (se usa si no se puede acceder a GitHub) y la última copia descargada se guarda en
 `%APPDATA%\ChestCounter\content.json`.
 
-## Before pushing a change
+## Antes de subir un cambio
 
-1. **Increase `revision` by 1.** A player's counter only takes a file whose revision is higher than the one it has.
-2. **Check the file.** It is validated strictly: if anything is wrong (bad date, unknown field value, missing text),
-   the whole file is ignored and the previous one stays in use. To check it locally, run the counter on a test data
-   folder with `CHESTCOUNTER_CONTENT_URL` pointing at the file (any URL that serves it, for example
-   `python -m http.server`).
-3. Dates are UTC (`2026-11-15T14:00:00Z`).
+1. **Aumenta `revision` en 1.** El contador de un jugador solo acepta un archivo cuya revisión sea mayor que la que ya tiene.
+2. **Comprueba el archivo.** La validación es estricta: si algo está mal (fecha inválida, valor de campo desconocido, texto
+   que falta), se ignora el archivo completo y se sigue usando el anterior. Para probarlo en local, ejecuta el contador con
+   una carpeta de datos de prueba y `CHESTCOUNTER_CONTENT_URL` apuntando al archivo (cualquier URL que lo sirva, por
+   ejemplo `python -m http.server`).
+3. Las fechas van en UTC (`2026-11-15T14:00:00Z`).
 
-## Notices (messages on top of the window)
+## Avisos (mensajes encima de la ventana)
 
-A notice shows above every tab of the window and on top of `report.html`, between `from` and `to`.
+Un aviso se muestra encima de todas las pestañas de la ventana y de `report.html`, entre `from` y `to`.
 
 ```json
 "notices": [
@@ -43,25 +43,26 @@ A notice shows above every tab of the window and on top of `report.html`, betwee
 ]
 ```
 
-| Field | Required | Meaning |
+| Campo | Obligatorio | Significado |
 |---|---|---|
-| `id` | yes | Lowercase letters, digits and `-` (40 max). Keep it unique: a closed notice is remembered by its id. |
-| `level` | yes | `warning` (red, cannot be closed: for a problem) or `info` (gold, the player can close it). |
-| `from`, `to` | yes | When it is shown. |
-| `text` | yes | `fr`, `en`, `es` (600 characters max each). A missing language falls back to English. |
-| `title` | no | Bold first line, `fr` / `en` / `es` (100 characters max). |
-| `link` | no | An `https://` page opened by the **More info** button (issue, release...). |
-| `minVersion`, `maxVersion` | no | Only the versions in this range see it. A problem fixed in 1.5.1: `"maxVersion": "1.5.0"`. |
+| `id` | sí | Letras minúsculas, dígitos y `-` (máx. 40). Debe ser único: un aviso cerrado se recuerda por su id. |
+| `level` | sí | `warning` (rojo, no se puede cerrar: para un problema) o `info` (dorado, el jugador puede cerrarlo). |
+| `from`, `to` | sí | Cuándo se muestra. |
+| `text` | sí | `fr`, `en`, `es` (máx. 600 caracteres cada uno). Si falta un idioma se usa el inglés. |
+| `title` | no | Primera línea en negrita, `fr` / `en` / `es` (máx. 100 caracteres). |
+| `link` | no | Una página `https://` que abre el botón **Más información** (issue, release...). |
+| `minVersion`, `maxVersion` | no | Solo ven el aviso las versiones de este rango. Un problema corregido en 1.5.1: `"maxVersion": "1.5.0"`. |
 
-At most 10 notices are read. Remove old ones once their `to` date is past.
+Se leen como máximo 10 avisos. Elimina los antiguos cuando pase su fecha `to`.
 
-## Other parts
+## Las otras partes
 
-- `weeks[].prizes[]`: `id` (unique), `kind` (`outfit`, `pickaxe`, `car`, `jam`, `loading`), `name`, `image` (URL; the
-  counter downloads `assets/treasures/<file name>` from this repository first), `prizeIds` (the ids carried by the
-  golden chest, e.g. `DelilahPrize:dpid_item14`, shown in the report as "Golden chest reward (dpid_itemN)" while unknown).
-- `treasureHours[]`: `start`, `end` (24 h max), `boosts` (kind → multiplier, 1 to 100), `confirmed` (false shows
-  "expected, not announced yet").
-- `odds[]`: `kind`, `oneIn` (1 in N per chest), `weekly`.
-- `sources` (optional): `odds` (where Epic Games published the odds), `treasureHours` (where the Treasure Hour times
-  come from). https links, shown under "Your chances" in the report.
+- `weeks[].prizes[]`: `id` (único), `kind` (`outfit`, `pickaxe`, `car`, `jam`, `loading`), `name`, `image` (URL; el
+  contador descarga primero `assets/treasures/<nombre de archivo>` de este repositorio), `prizeIds` (los identificadores
+  que lleva el cofre dorado, p. ej. `DelilahPrize:dpid_item14`; mientras se desconoce se muestra como
+  «Recompensa de cofre dorado (dpid_itemN)»).
+- `treasureHours[]`: `start`, `end` (máx. 24 h), `boosts` (tipo → multiplicador, de 1 a 100), `confirmed` (false muestra
+  «previsto, aún no anunciado»).
+- `odds[]`: `kind`, `oneIn` (1 de N por cofre), `weekly`.
+- `sources` (opcional): `odds` (dónde publicó Epic Games las probabilidades), `treasureHours` (de dónde salen los horarios
+  de las horas del tesoro). Enlaces https, mostrados bajo **Tus probabilidades** en el informe.

@@ -1,4 +1,4 @@
-# OpenChestForToken — Edición Onichan 🌸 v1.7.0
+# OpenChestForToken — Edición Onichan 🌸 v1.7.1
 
 [⬇ Descargar `OpenChestForToken By denisaurio.exe`](https://github.com/denisaurio/Fortnite-ChestCounter-Onichan/releases/latest) · Windows 10/11 · un solo archivo · sin instalación
 

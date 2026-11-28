@@ -1,28 +1,28 @@
-name: Bug report / Signaler un bug
-description: Something does not work (unreadable replay, wrong count…) / Quelque chose ne marche pas (replay illisible, mauvais compte…)
+name: Informe de error
+description: Algo no funciona (repetición ilegible, recuento incorrecto…)
 labels: [bug]
 body:
   - type: textarea
     id: what
     attributes:
-      label: What happened? / Que s'est-il passé ?
-      description: What you did, what you expected, what you got. / Ce que tu as fait, ce que tu attendais, ce que tu as obtenu.
+      label: ¿Qué pasó?
+      description: Qué hiciste, qué esperabas y qué obtuviste.
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: OpenChestForToken By denisaurio version / Version de l'application
-      description: Shown in the window title, e.g. 1.2.0. / Affichée dans le titre de la fenêtre, par ex. 1.2.0.
+      label: Versión de OpenChestForToken By denisaurio
+      description: Se muestra en el título de la ventana, por ejemplo 1.2.0.
     validations:
       required: true
   - type: input
     id: season
     attributes:
-      label: Fortnite season or update / Saison ou mise à jour de Fortnite
+      label: Temporada o actualización de Fortnite
   - type: textarea
     id: log
     attributes:
       label: errors.log
-      description: Paste the content of %APPDATA%\ChestCounter\errors.log (or attach the file). / Colle le contenu de %APPDATA%\ChestCounter\errors.log (ou joins le fichier).
+      description: Pega el contenido de %APPDATA%\ChestCounter\errors.log (o adjunta el archivo).
       render: text

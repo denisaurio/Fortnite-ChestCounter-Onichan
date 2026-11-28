@@ -1263,33 +1263,28 @@ public static class ReportWriter
 
     public static string Overlay(OverlayView v) => OverlayStyle == "classic" ? OverlayClassic(v) : OverlayHud(v);
 
-    /// <summary>Small animated companion for the OBS browser overlay (original-inspired, no external files).</summary>
+    /// <summary>Real companion art for the OBS browser overlay, embedded as a data URI (no external files).</summary>
     private static string WaifuOverlayHtml(OverlayView v)
     {
         if (!v.ShowWaifu) return "";
         var theme = WaifuThemes.Get(v.WaifuStyle);
+        var art = WaifuAssets.Character(theme.Id);
+        if (art is null) return "";
+        var src = "data:image/png;base64," + System.Convert.ToBase64String(art);
         return $$"""
             <style>
-            .ccw{position:fixed;right:10px;bottom:10px;width:58px;height:66px;animation:ccwb 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}
-            .ccw svg{width:100%;height:100%;overflow:visible}
-            .ccw .spark{opacity:0}
+            .ccw{position:fixed;right:10px;bottom:10px;width:88px;height:88px;animation:ccwb 2.6s ease-in-out infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+            .ccw img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+            .ccw .spark{position:absolute;color:var(--accent);font-size:15px;opacity:0;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+            .ccw .s1{left:-4px;top:6px}.ccw .s2{right:-4px;top:20px}
             .ccw.cheer{animation:ccwc .35s ease-in-out 5}
             .ccw.cheer .spark{opacity:1;animation:ccws .45s linear infinite}
             @keyframes ccwb{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)} }
             @keyframes ccwc{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.12)} }
             @keyframes ccws{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0} }
             </style>
-            <div class="ccw" style="--hair:{{theme.Hair}};--accent:{{theme.Accent}}">
-              <svg viewBox="0 0 48 56" aria-hidden="true">
-                <circle cx="24" cy="27" r="20" fill="var(--hair)" stroke="#0b0f18" stroke-width="1.5"/>
-                <ellipse cx="24" cy="30" rx="15" ry="17" fill="#ffe2d0" stroke="#0b0f18" stroke-width="1.5"/>
-                <path d="M8 22 Q10 7 24 8 Q38 7 40 22 Q34 14 28 18 Q24 11 20 18 Q14 14 8 22Z" fill="var(--hair)" stroke="#0b0f18" stroke-width="1.2"/>
-                <ellipse cx="18.5" cy="30" rx="2.1" ry="2.8" fill="#2a1c2c"/><ellipse cx="29.5" cy="30" rx="2.1" ry="2.8" fill="#2a1c2c"/>
-                <circle cx="13.5" cy="35" r="2.2" fill="var(--accent)" opacity=".8"/><circle cx="34.5" cy="35" r="2.2" fill="var(--accent)" opacity=".8"/>
-                <path d="M21 38 Q24 41 27 38" fill="none" stroke="#8b4a5e" stroke-width="1.4" stroke-linecap="round"/>
-                <text class="spark" x="2" y="12" fill="var(--accent)" font-size="11">✦</text>
-                <text class="spark" x="40" y="20" fill="var(--accent)" font-size="9">✦</text>
-              </svg>
+            <div class="ccw" style="--accent:{{theme.Accent}}">
+              <img src="{{src}}" alt="{{theme.Name}}"><span class="spark s1">✦</span><span class="spark s2">✦</span>
             </div>
             <script>
             (function(){var w=document.querySelector('.ccw');if(!w)return;

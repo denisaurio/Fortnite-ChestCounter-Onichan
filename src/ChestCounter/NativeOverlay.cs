@@ -889,98 +889,44 @@ public static class NativeOverlay
     }
 
     /// <summary>
-    /// Small original-style companion: face, hair, eyes and a cheer animation. Drawn with the same GDI primitives as
-    /// the counters, so the overlay needs no images and stays a single executable.
+    /// The selected companion's real picture (embedded in the executable), drawn into the overlay strip.
+    /// It bobs while idle and bounces with a star when a chest is counted; no external files are needed.
     /// </summary>
     private static void DrawWaifu(IntPtr hdc, int left, int top, int width, int height, bool transparent = false)
     {
-        var theme = WaifuThemes.Get(_waifuStyle);
-        var hair = HexColor(theme.Hair);
-        var accent = HexColor(theme.Accent);
-        var ink = Rgb(11, 15, 24);
         var size = Math.Min(width, height);
         if (size < 12) return;
-
-        var elapsed = Environment.TickCount - _waifuPulseAt;
-        var cheer = elapsed >= 0 && elapsed < 1600;
-        var bob = cheer
-            ? (int)Math.Round(Math.Sin(elapsed / 80.0) * Math.Max(1, size / 20.0))
-            : (int)Math.Round(Math.Sin(Environment.TickCount / 600.0));
-        var blink = !cheer && Environment.TickCount % 4200 < 130;
-
-        var cx = left + width / 2;
-        var cy = top + height / 2 + bob;
-        var r = Math.Max(7, (int)Math.Round(size * 0.31));
-
-        if (!transparent)
+        var bytes = WaifuAssets.Character(_waifuStyle);
+        if (bytes is null) return;
+        try
         {
-            var strip = new RECT { Left = left + 1, Top = top + 1, Right = left + width - 1, Bottom = top + height - 1 };
-            FillRect(hdc, ref strip, _brushLine);
-        }
-
-        // Hair behind the head.
-        Disc(hdc, cx - r - 2, cy - r - 3, 2 * r + 4, hair, ink, Math.Max(1, Sc(1.2)));
-        // Face.
-        Disc(hdc, cx - r, cy - r + 1, 2 * r, Rgb(255, 226, 208), ink, Math.Max(1, Sc(1.2)));
-        // Fringe (three locks).
-        var locks = new[]
-        {
-            new POINT { X = cx - r, Y = cy - r / 3 },
-            new POINT { X = cx - r + 2, Y = cy - r - 2 },
-            new POINT { X = cx - r / 3, Y = cy - r - 4 },
-            new POINT { X = cx, Y = cy - r / 2 },
-            new POINT { X = cx + r / 3, Y = cy - r - 4 },
-            new POINT { X = cx + r - 2, Y = cy - r - 2 },
-            new POINT { X = cx + r, Y = cy - r / 3 },
-            new POINT { X = cx + r / 2, Y = cy - r / 2 - 1 },
-            new POINT { X = cx, Y = cy - r / 3 + 2 },
-            new POINT { X = cx - r / 2, Y = cy - r / 2 - 1 },
-        };
-        var pen = CreatePen(0, Math.Max(1, Sc(1)), ink);
-        var brush = CreateSolidBrush(hair);
-        var oldPen = SelectObject(hdc, pen);
-        var oldBrush = SelectObject(hdc, brush);
-        Polygon(hdc, locks, locks.Length);
-        SelectObject(hdc, oldBrush);
-        SelectObject(hdc, oldPen);
-        DeleteObject(brush);
-        DeleteObject(pen);
-
-        // Eyes (closed on a blink, happy arcs while cheering).
-        if (blink)
-        {
-            var line = CreatePen(0, Math.Max(1, Sc(1.5)), ink);
-            var op = SelectObject(hdc, line);
-            for (var side = -1; side <= 1; side += 2)
+            var elapsed = Environment.TickCount - _waifuPulseAt;
+            var cheer = elapsed >= 0 && elapsed < 1600;
+            var bob = cheer
+                ? (int)Math.Round(Math.Sin(elapsed / 80.0) * Math.Max(1, size / 18.0))
+                : (int)Math.Round(Math.Sin(Environment.TickCount / 600.0));
+            if (!transparent)
             {
-                var ex = cx + side * (r / 2);
-                MoveToEx(hdc, ex - 3, cy + 1, IntPtr.Zero);
-                LineTo(hdc, ex + 3, cy + 1);
+                var strip = new RECT { Left = left + 1, Top = top + 1, Right = left + width - 1, Bottom = top + height - 1 };
+                FillRect(hdc, ref strip, _brushLine);
             }
-            SelectObject(hdc, op);
-            DeleteObject(line);
-        }
-        else
-        {
-            var eyeH = cheer ? Math.Max(2, r / 6) : Math.Max(3, r / 4);
-            foreach (var side in new[] { -1, 1 })
+            using var stream = new MemoryStream(bytes);
+            using var image = System.Drawing.Image.FromStream(stream);
+            using var graphics = System.Drawing.Graphics.FromHdc(hdc);
+            graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+            graphics.DrawImage(image, new System.Drawing.Rectangle(left, top + bob, width, height),
+                0, 0, image.Width, image.Height, System.Drawing.GraphicsUnit.Pixel);
+            if (cheer)
             {
-                Disc(hdc, cx + side * (r / 2) - eyeH / 2, cy - 1, eyeH, ink, ink, 1);
+                var accent = HexColor(WaifuThemes.Get(_waifuStyle).Accent);
+                var star = Math.Max(2, size / 9);
+                Star(hdc, left + 2, top + 6 + (elapsed / 90) % Math.Max(1, height - 12), star, accent, Rgb(11, 15, 24));
             }
         }
-        // Blush and mouth.
-        var blush = HexColor(theme.Glow);
-        var bw = Math.Max(2, r / 5);
-        Disc(hdc, cx - r + 2, cy + r / 5, bw, blush, blush, 1);
-        Disc(hdc, cx + r - 2 - bw, cy + r / 5, bw, blush, blush, 1);
-        var mouthH = cheer ? Math.Max(3, r / 4) : Math.Max(1, r / 10);
-        Disc(hdc, cx - mouthH / 2, cy + r / 3, mouthH, accent, ink, 1);
-
-        if (cheer)
+        catch
         {
-            var sr = Math.Max(2, r / 5);
-            Star(hdc, left + 4, top + 6 + (elapsed / 90) % (height - 12), sr, accent, ink);
-            Star(hdc, left + width - 5, top + 10 + (elapsed / 120) % (height - 16), sr, hair, ink);
+            // A corrupt or undecodable picture must never stop the counter overlay.
         }
     }
 

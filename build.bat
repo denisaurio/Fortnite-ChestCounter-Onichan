@@ -1,29 +1,29 @@
 @echo off
 chcp 65001 >nul
-title Building OpenChestForToken By denisaurio
+title Compilando OpenChestForToken By denisaurio
 cd /d "%~dp0"
 
 where dotnet >nul 2>nul
 if errorlevel 1 (
-  echo The .NET 10 SDK is not installed.
-  echo Download it here: https://dotnet.microsoft.com/download/dotnet/10.0  ^(".NET SDK", Windows x64^)
-  echo Then run build.bat again.
+  echo No está instalado el SDK de .NET 10.
+  echo Descárgalo aquí: https://dotnet.microsoft.com/download/dotnet/10.0  ^("SDK de .NET", Windows x64^)
+  echo Luego vuelve a ejecutar build.bat.
   pause
   exit /b 1
 )
 
-echo Building (1 to 2 minutes the first time)...
+echo Compilando (1 o 2 minutos la primera vez)...
 dotnet publish src\ChestCounter\ChestCounter.csproj -c Release -r win-x64 --self-contained true ^
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
   -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist
 if errorlevel 1 (
   echo.
-  echo The build failed. See the message above.
+  echo La compilación falló. Mira el mensaje anterior.
   pause
   exit /b 1
 )
 
 echo.
-echo Done! The file to share: %~dp0dist\OpenChestForToken By denisaurio.exe
+echo Listo. El archivo a compartir: %~dp0dist\OpenChestForToken By denisaurio.exe
 explorer dist
 pause
